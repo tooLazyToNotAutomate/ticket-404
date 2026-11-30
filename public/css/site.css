@@ -1251,3 +1251,156 @@ footer a {
 .button.big {
   gap: 0.35em;
 }
+
+/* Crosses on taken seats, centred. */
+.legend .off,
+.seat.taken {
+  position: relative;
+}
+
+.legend .off::before,
+.legend .off::after,
+.seat.taken::before,
+.seat.taken::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 45%;
+  height: 2px;
+  background: #536278;
+  border-radius: 2px;
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.legend .off::after,
+.seat.taken::after {
+  rotate: -45deg;
+}
+
+/* Seat details */
+.tip {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 12rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+.tip b {
+  font-size: 1.125rem;
+}
+
+.meal img {
+  width: 100%;
+  height: clamp(4rem, 17vh, 11rem);
+  margin-bottom: 0.35rem;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.fit .meal img {
+  height: clamp(3.5rem, 17vh, 11rem);
+}
+
+@media (max-width: 59.99rem) {
+  .fit .meal img,
+  .fit .view img {
+    height: clamp(2.75rem, 9vh, 8rem);
+  }
+}
+
+/* Payment slideshow */
+.carousel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 8rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.slides {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.slides li {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slides div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem 9.5rem 0.75rem 1rem;
+  background: linear-gradient(transparent, rgb(5 20 40 / 85%));
+  color: #fff;
+}
+
+.slides p,
+.slides h2 {
+  margin: 0;
+}
+
+.slides h2 {
+  font-size: clamp(1.15rem, 3vw, 2rem);
+}
+
+.controls {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.controls button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+  color: var(--ink);
+  font: 700 1.25rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides {
+    scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 60rem) and (max-height: 42rem) {
+  .fit .meal img {
+    height: 13vh;
+  }
+
+  .fit .view img {
+    height: 18vh;
+  }
+}

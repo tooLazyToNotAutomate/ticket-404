@@ -1,5 +1,11 @@
-// Every sound effect is generated here, so there are no audio files to credit.
-// Nothing is created until the visitor turns sound on.
+// Sound effects and music. A recording is used when it is listed in recorded.js;
+// otherwise the effect is generated here. Nothing plays until the visitor turns sound on.
+
+import { RECORDED } from "./recorded.js";
+
+const MUSIC_VOLUME = 0.22;
+const clips = new Set();
+let music = null;
 
 const VOLUME = 2.5;
 
@@ -96,8 +102,36 @@ const SOUNDS = {
     tone({ from, at: 1.2 + i * 0.1, length: 0.5, type: "triangle", volume: 0.1 })),
 };
 
+function clip(id) {
+  const audioClip = new Audio(`/audio/${id}.mp3`);
+  audioClip.play().catch((error) => console.warn(`Could not play ${id}`, error));
+  return audioClip;
+}
+
 export function play(name) {
-  if (enabled) SOUNDS[name]();
+  if (!enabled) return;
+  if (!RECORDED.includes(`sfx-${name}`)) return SOUNDS[name]();
+  const effect = clip(`sfx-${name}`);
+  clips.add(effect);
+  effect.addEventListener("ended", () => clips.delete(effect));
+}
+
+/** Loops one music track ("panic" or "win"), if it has been recorded. */
+export function setMusic(name) {
+  const id = `music-${name}`;
+  if (!enabled || !RECORDED.includes(id) || music?.dataset.id === id) return;
+  music?.pause();
+  music = clip(id);
+  Object.assign(music, { loop: true, volume: MUSIC_VOLUME });
+  music.dataset.id = id;
+}
+
+/** Stops the music and any recorded effect that is still playing. */
+export function stopClips() {
+  music?.pause();
+  music = null;
+  for (const effect of clips) effect.pause();
+  clips.clear();
 }
 
 function beat() {
@@ -151,6 +185,7 @@ export function setSound(on) {
   } else {
     stopHum();
     stopHeartbeat();
+    stopClips();
     audio?.suspend();
   }
 }

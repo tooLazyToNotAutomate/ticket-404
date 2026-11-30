@@ -115,7 +115,7 @@ We used AI openly.
 
 Code, drawings and sound effects were made during the sprint. Fonts are the ones on your device.
 
-The Bali photos come from Wikimedia Commons (960 px versions, some cropped by the layout):
+The photos come from Wikimedia Commons (resized versions, some cropped by the layout):
 
 | Photo | Author | Licence |
 |---|---|---|
@@ -124,3 +124,7 @@ The Bali photos come from Wikimedia Commons (960 px versions, some cropped by th
 | [Kelingking Beach](https://commons.wikimedia.org/wiki/File:Kelingking_Beach_(T-Rex_Bay)_of_Nusa_Penida,_Bali_(2025)_-_img_08.jpg) | Chainwit. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Pura Ulun Danu Bratan](https://commons.wikimedia.org/wiki/File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg) | CEphoto, Uwe Aranas | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Kecak dancers, Uluwatu](https://commons.wikimedia.org/wiki/File:Kecak_dancers_cliffside_Uluwatu.jpg) | Rollan Budi | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| [Nasi goreng](https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Jamur_Kuping.jpg) | Indonesiagood | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Paneer tikka](https://commons.wikimedia.org/wiki/File:Paneer_tikka_1.jpg) | Srikoundinya66 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Chicken satay](https://commons.wikimedia.org/wiki/File:Sate_Ayam_Sabang_Telur_Uritan_1.jpg) | Gunawan Kartapranata | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Tropical fruit platter](https://commons.wikimedia.org/wiki/File:Vanuatu_Tropical_Fruit_Platter.jpg) | Asamboi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

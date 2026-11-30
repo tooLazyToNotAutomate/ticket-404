@@ -4,7 +4,9 @@
 import { findGuess, showAddress } from "../address.js";
 import { bookingQuery, isTicketDownload, readBooking } from "../booking.js";
 import { button, el } from "./dom.js";
-import { isBlocked, play, setHeartbeat, setSound, startHum, stopHeartbeat, stopHum } from "./sound.js";
+import {
+  isBlocked, play, setHeartbeat, setMusic, setSound, startHum, stopClips, stopHeartbeat, stopHum,
+} from "./sound.js";
 import { ESTIMATES, GATE_ALERTS, LINES, PRINTER_CLUE, SPAM, THOUGHTS, buildSteps } from "./story.js";
 import { buildEnding } from "./ticket.js";
 import { speak, stopVoice } from "./voice.js";
@@ -220,6 +222,7 @@ function silence() {
   stopVoice();
   stopHeartbeat();
   stopHum();
+  stopClips();
 }
 
 function hideToasts() {
@@ -247,6 +250,7 @@ function panic() {
   state.zoom = Math.min(MAX_ZOOM, state.zoom + 1);
   stopHum();
   setHeartbeat(state.panic);
+  setMusic("panic");
   if (state.panic > 1) {
     gateAlert();
     spam(Math.min(4, 1 + state.loops + Math.floor(state.panic / 5)));
@@ -323,6 +327,7 @@ function pickUp() {
   silence();
   play("printer");
   play("success");
+  setMusic("win");
   const { section, heading } = buildEnding({ ...context, ...state, onRestart: restart });
   stage.replaceChildren(section);
   say(heading.textContent);
@@ -361,11 +366,12 @@ function toggleSound() {
   if (!soundOn) return silence();
   setTimeout(warnIfBlocked, BLOCK_CHECK_MS);
 
-  if (state.done) return play("success");
+  if (state.done) return setMusic("win");
   if (state.zoom === 0) return startHum();
 
   playStep();
   setHeartbeat(state.panic);
+  setMusic("panic");
   if (onOpening) view.dialog.querySelector(".choices button").focus({ preventScroll: true });
 }
 

@@ -5,6 +5,7 @@ import { FLIGHTS, MEALS, VIEWS, bookingQuery, readBooking, rupees, seatInfo, tot
 
 const PAYMENT_PAUSE_MS = 1600;
 const CONFETTI_PIECES = 90;
+const SLIDE_MS = 3200;
 
 const booking = readBooking(location.search);
 
@@ -45,6 +46,83 @@ for (const input of document.querySelectorAll("input[name]")) {
 }
 
 fill();
+
+// Seat details appear when a seat is hovered or focused.
+const cabin = document.querySelector(".cabin");
+if (cabin) {
+  const tip = document.createElement("div");
+  tip.className = "tip";
+  tip.setAttribute("aria-hidden", "true");
+  tip.hidden = true;
+  document.body.append(tip);
+
+  const show = (event) => {
+    const seat = event.target.closest?.(".seat");
+    if (!seat) return;
+    const input = seat.querySelector("input");
+    let lines = ["Taken", "Someone got here first"];
+    if (input) {
+      const info = seatInfo(input.value);
+      lines = [
+        `Seat ${input.value}`,
+        info.description,
+        info.price ? `${info.label}: +${rupees(info.price)}` : "Standard seat: no extra charge",
+        `Fare with this seat: ${rupees(totalPrice({ ...booking, seat: input.value }))}`,
+      ];
+    }
+    tip.replaceChildren(...lines.map((text, i) => {
+      const line = document.createElement(i ? "span" : "b");
+      line.textContent = text;
+      return line;
+    }));
+    tip.hidden = false;
+    const box = seat.getBoundingClientRect();
+    const half = tip.offsetWidth / 2;
+    const left = Math.min(Math.max(box.left + box.width / 2, half + 8), innerWidth - half - 8);
+    const above = box.top - tip.offsetHeight - 8;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${above < 8 ? box.bottom + 8 : above}px`;
+  };
+  const hide = () => (tip.hidden = true);
+  cabin.addEventListener("pointerover", show);
+  cabin.addEventListener("focusin", show);
+  cabin.addEventListener("pointerleave", hide);
+  cabin.addEventListener("focusout", hide);
+  addEventListener("scroll", hide, true);
+}
+
+// The payment page slideshow: the chosen view and meal come first.
+const track = document.querySelector(".slides");
+if (track) {
+  const chosen = ["view", "meal"].map((kind) =>
+    track.querySelector(`[data-kind="${kind}"][data-key="${booking[kind]}"]`));
+  track.prepend(...chosen);
+  track.scrollLeft = 0;
+
+  const move = (step) => {
+    const count = track.children.length;
+    const next = (Math.round(track.scrollLeft / track.clientWidth) + step + count) % count;
+    track.scrollTo({ left: next * track.clientWidth });
+  };
+  for (const control of document.querySelectorAll("[data-move]")) {
+    control.addEventListener("click", () => move(Number(control.dataset.move)));
+  }
+
+  const toggle = document.querySelector("#autoplay");
+  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const label = () => {
+    toggle.textContent = playing ? "❚❚" : "▶";
+    toggle.setAttribute("aria-label", playing ? "Pause the slideshow" : "Play the slideshow");
+  };
+  toggle.addEventListener("click", () => {
+    playing = !playing;
+    label();
+  });
+  label();
+  setInterval(() => {
+    if (playing && !track.matches(":hover, :focus-within")) move(1);
+  }, SLIDE_MS);
+}
 
 // A short "processing" moment before the confirmation page.
 const pay = document.querySelector("#pay");

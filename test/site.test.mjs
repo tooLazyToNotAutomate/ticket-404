@@ -25,6 +25,7 @@ async function status(path) {
 test("real pages and files return 200", async () => {
   const paths = [
     "/", "/seat/?flight=night", "/extras/", "/pay/", "/js/pc/recorded.js", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg",
+    "/img/food-veg.jpg", "/img/food-paneer.jpg", "/img/food-satay.jpg", "/img/food-fruit.jpg",
     "/img/beach.jpg", "/img/temple.jpg", "/img/rice.jpg", "/img/dance.jpg", "/img/lake.jpg",
     "/js/pc/voice.js",
     "/css/site.css", "/css/pc.css", "/js/site.js", "/js/booking.js", "/js/address.js",
@@ -72,7 +73,7 @@ test("only the download address counts as a booked visitor", () => {
 
 test("every recording named in the list exists", async () => {
   for (const id of RECORDED) {
-    assert.ok(Object.hasOwn(LINES, id), id);
+    assert.ok(Object.hasOwn(LINES, id) || /^(sfx|music)-/.test(id), id);
     assert.equal(await status(`/audio/${id}.mp3`), 200, id);
   }
 });
