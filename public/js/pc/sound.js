@@ -1,0 +1,154 @@
+// Every sound effect is generated here, so there are no audio files to credit.
+// Nothing is created until the visitor turns sound on.
+
+const VOLUME = 2.5;
+
+let audio = null;
+let output = null;
+let enabled = false;
+let hum = null;
+let heartbeat = null;
+
+function envelope(node, start, length, volume) {
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.008);
+  gain.gain.setValueAtTime(volume, start + length * 0.7);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+  node.connect(gain).connect(output);
+}
+
+function tone({ from, to = from, at = 0, length = 0.15, type = "square", volume = 0.06 }) {
+  const start = audio.currentTime + at;
+  const oscillator = audio.createOscillator();
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(from, start);
+  oscillator.frequency.exponentialRampToValueAtTime(to, start + length);
+  envelope(oscillator, start, length, volume);
+  oscillator.start(start);
+  oscillator.stop(start + length);
+}
+
+function noise({ at = 0, length = 0.06, frequency = 1200, volume = 0.15 }) {
+  const start = audio.currentTime + at;
+  const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * length), audio.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+
+  const source = audio.createBufferSource();
+  const filter = audio.createBiquadFilter();
+  source.buffer = buffer;
+  filter.type = "bandpass";
+  filter.frequency.value = frequency;
+  source.connect(filter);
+  envelope(filter, start, length, volume);
+  source.start(start);
+}
+
+const repeat = (count, callback) => Array.from({ length: count }, (_, i) => callback(i));
+
+/** Two tones sounding together, as telephones use. */
+function pair(a, b, at, length, volume = 0.07) {
+  tone({ from: a, at, length, type: "sine", volume });
+  tone({ from: b, at, length, type: "sine", volume });
+}
+
+const SOUNDS = {
+  click: () => noise({ length: 0.02, frequency: 2800 }),
+  startup: () => [262, 392, 523, 659, 784].forEach((from, i) =>
+    tone({ from, at: i * 0.12, length: 0.8, type: "triangle" })),
+  // The two-note chime before an airport announcement.
+  chime: () => [659, 523].forEach((from, i) =>
+    tone({ from, at: i * 0.35, length: 0.7, type: "sine", volume: 0.14 })),
+  error: () => {
+    [311, 370, 440].forEach((from) => tone({ from, length: 0.35, volume: 0.045 }));
+    tone({ from: 150, to: 70, at: 0.12, length: 0.35, type: "sawtooth" });
+  },
+  crunch: () => repeat(22, (i) =>
+    noise({ at: i * 0.06 + Math.random() * 0.03, frequency: 250 + Math.random() * 700, volume: 0.3 })),
+  // A ringing bell: fast strikes in two bursts, then the handset is lifted.
+  phone: () => {
+    repeat(2, (ring) => repeat(16, (i) => pair(1200, 1550, ring * 1.1 + i * 0.045, 0.04, 0.05)));
+    noise({ at: 2.05, length: 0.08, frequency: 600, volume: 0.35 });
+  },
+  hangup: () => {
+    noise({ length: 0.09, frequency: 450, volume: 0.5 });
+    repeat(4, (i) => pair(480, 620, 0.25 + i * 0.5, 0.25));
+  },
+  dialup: () => {
+    pair(350, 440, 0, 0.4);
+    repeat(7, (i) => pair(697 + (i % 3) * 73, 1209 + (i % 2) * 127, 0.45 + i * 0.12, 0.08));
+    tone({ from: 2100, at: 1.35, length: 0.5, type: "sine" });
+    tone({ from: 1200, to: 2400, at: 1.85, length: 0.45, type: "sawtooth", volume: 0.03 });
+    repeat(18, (i) => noise({ at: 2.25 + i * 0.05, frequency: 1500 + Math.random() * 1800 }));
+  },
+  clicks: () => repeat(10, (i) => {
+    noise({ at: i * 0.06, length: 0.02, frequency: 2200 });
+    tone({ from: 880, at: i * 0.06, length: 0.04, volume: 0.025 });
+  }),
+  printer: () => repeat(12, (i) => {
+    tone({ from: i % 2 ? 210 : 160, at: i * 0.11, length: 0.09, type: "sawtooth", volume: 0.045 });
+    noise({ at: i * 0.11, length: 0.04, frequency: 3200, volume: 0.08 });
+  }),
+  success: () => [523, 659, 784, 1047].forEach((from, i) =>
+    tone({ from, at: 1.2 + i * 0.1, length: 0.5, type: "triangle", volume: 0.1 })),
+};
+
+export function play(name) {
+  if (enabled) SOUNDS[name]();
+}
+
+function beat() {
+  tone({ from: 70, to: 40, length: 0.14, type: "sine", volume: 0.35 });
+  tone({ from: 62, to: 38, at: 0.2, length: 0.12, type: "sine", volume: 0.22 });
+}
+
+export function stopHeartbeat() {
+  clearInterval(heartbeat);
+  heartbeat = null;
+}
+
+/** A heartbeat that speeds up as the panic grows. It never affects the story itself. */
+export function setHeartbeat(panic) {
+  stopHeartbeat();
+  if (enabled && panic > 1) heartbeat = setInterval(beat, Math.max(430, 1300 - panic * 80));
+}
+
+/** The quiet printer hum that is left once the visitor has stepped all the way back. */
+export function startHum() {
+  if (!enabled || hum) return;
+  hum = audio.createOscillator();
+  const gain = audio.createGain();
+  hum.frequency.value = 96;
+  gain.gain.value = 0.04;
+  hum.connect(gain).connect(output);
+  hum.start();
+}
+
+export function stopHum() {
+  hum?.stop();
+  hum = null;
+}
+
+/** True when sound was asked for but the browser has not let it start. */
+export function isBlocked() {
+  return enabled && audio.state !== "running";
+}
+
+export function setSound(on) {
+  enabled = on;
+  if (on) {
+    if (!audio) {
+      audio = new AudioContext();
+      output = audio.createGain();
+      output.gain.value = VOLUME;
+      const limiter = audio.createDynamicsCompressor(); // Stops loud sounds from distorting.
+      output.connect(limiter).connect(audio.destination);
+    }
+    audio.resume();
+  } else {
+    stopHum();
+    stopHeartbeat();
+    audio?.suspend();
+  }
+}

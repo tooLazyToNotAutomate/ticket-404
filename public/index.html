@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flights to Bali | Paperwing Air</title>
+    <meta name="description" content="Fly from Delhi to Bali with Paperwing Air, a fictional airline built for a 404 hackathon.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/site.css">
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b57d0"/><path d="M5 17 27 7l-8 19-4-7z" fill="#fff"/></svg><span>Paperwing Air</span></a>
+      <nav aria-label="Main"><a href="/" aria-current="page">Flights</a><a href="/trips/">My Trips</a><a href="/help/">Help</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <img src="/img/beach.jpg" width="960" height="720" alt="" fetchpriority="high">
+        <div class="hero-text">
+          <p class="eyebrow">Delhi to Bali, non-stop</p>
+          <h1>This Friday, wake up in Bali.</h1>
+          <p>Clifftop beaches, green rice steps and sunsets worth missing calls for. From ₹14,999.</p>
+        </div>
+      </section>
+      <div class="wrap">
+        <section class="search" aria-label="Your search">
+          <div><span>From</span><b>Delhi</b><small>DEL</small></div>
+          <div><span>To</span><b>Bali</b><small>DPS</small></div>
+          <div><span>Depart</span><b>This Friday</b><small>One way</small></div>
+          <div><span>Travellers</span><b>1 adult</b><small>Economy</small></div>
+          <a class="button" href="#flights">Search flights</a>
+        </section>
+        <section id="flights" aria-labelledby="flights-title">
+          <h2 id="flights-title">Friday's flights</h2>
+          <ul class="fares">
+          <li class="fare">
+            <div class="airline"><b>PW 204</b><span class="tag">Arrive by sunset</span></div>
+            <div class="times">
+              <p><strong>07:10</strong><span>Delhi (DEL)</span></p>
+              <p class="leg"><span>8h 00m</span><i aria-hidden="true"></i><span>Non-stop</span></p>
+              <p><strong>17:40<sup></sup></strong><span>Bali (DPS)</span></p>
+            </div>
+            <div class="price"><strong>₹16,499</strong><span>per traveller</span></div>
+            <a class="button" href="/seat/?flight=morning" aria-label="Book the morning flight, 16,499 rupees">Book</a>
+          </li>
+          <li class="fare">
+            <div class="airline"><b>PW 318</b><span class="tag">Leave after work</span></div>
+            <div class="times">
+              <p><strong>13:45</strong><span>Delhi (DEL)</span></p>
+              <p class="leg"><span>8h 00m</span><i aria-hidden="true"></i><span>Non-stop</span></p>
+              <p><strong>00:15<sup>+1</sup></strong><span>Bali (DPS)</span></p>
+            </div>
+            <div class="price"><strong>₹18,999</strong><span>per traveller</span></div>
+            <a class="button" href="/seat/?flight=afternoon" aria-label="Book the afternoon flight, 18,999 rupees">Book</a>
+          </li>
+          <li class="fare">
+            <div class="airline"><b>PW 404</b><span class="tag">Lowest fare</span></div>
+            <div class="times">
+              <p><strong>22:30</strong><span>Delhi (DEL)</span></p>
+              <p class="leg"><span>8h 00m</span><i aria-hidden="true"></i><span>Non-stop</span></p>
+              <p><strong>09:00<sup>+1</sup></strong><span>Bali (DPS)</span></p>
+            </div>
+            <div class="price"><strong>₹14,999</strong><span>per traveller</span></div>
+            <a class="button" href="/seat/?flight=night" aria-label="Book the night flight, 14,999 rupees">Book</a>
+          </li>
+          </ul>
+        </section>
+        <section aria-labelledby="see-title">
+          <h2 id="see-title">What your weekend looks like</h2>
+          <ul class="gallery">
+          <li>
+            <img src="/img/temple.jpg" width="960" height="640" alt="Tanah Lot temple on a sea rock with waves around it" loading="lazy">
+            <div><h3>Sunset at Tanah Lot</h3><p>A temple on a rock, with the tide all around it.</p></div>
+          </li>
+          <li>
+            <img src="/img/rice.jpg" width="960" height="640" alt="Green rice terraces behind palm trees" loading="lazy">
+            <div><h3>Walk the rice terraces</h3><p>Green steps, tall palms and very slow mornings.</p></div>
+          </li>
+          <li>
+            <img src="/img/beach.jpg" width="960" height="720" alt="Cliff shaped headland above a turquoise beach" loading="lazy">
+            <div><h3>Kelingking Beach</h3><p>The cliff on Nusa Penida that fills your camera roll.</p></div>
+          </li>
+          <li>
+            <img src="/img/dance.jpg" width="960" height="638" alt="Kecak dancers in black and white checked cloth performing before a crowd" loading="lazy">
+            <div><h3>Kecak at Uluwatu</h3><p>A circle of voices instead of an orchestra.</p></div>
+          </li>
+          <li>
+            <img src="/img/lake.jpg" width="960" height="640" alt="Tiered temple towers beside a misty mountain lake" loading="lazy">
+            <div><h3>Temple on the lake</h3><p>Cool mountain air at Ulun Danu Bratan.</p></div>
+          </li>
+          </ul>
+          <p class="center"><a class="button" href="#flights">Take me there</a></p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p>Paperwing Air is a fictional airline, made for the haX.baby 404 Hackathon.</p>
+      <p><a href="/credits/">Photo credits</a></p>
+    </footer>
+  </body>
+</html>

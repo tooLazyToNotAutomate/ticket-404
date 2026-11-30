@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>404: not found</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/pc.css">
+    <script type="module" src="/js/pc/main.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <p><strong>404</strong> <code id="typed">this address</code></p>
+      <nav aria-label="Way out">
+        <a href="/">Home</a>
+        <a id="trips" href="/trips/">My Trips</a>
+        <button id="sound" type="button" aria-label="Sound" aria-pressed="false" hidden>🔇 Off</button>
+      </nav>
+    </header>
+
+    <main id="stage">
+      <div class="plain">
+        <h1>This page doesn't exist.</h1>
+        <p>The address may be wrong, or the file was never there. Nothing is wrong with your device.</p>
+        <p>Paid for something and can't find it? Check your booking before paying again.</p>
+        <p><a href="/">Go to the homepage</a></p>
+      </div>
+    </main>
+
+    <p id="announce" class="sr" aria-live="polite"></p>
+  </body>
+</html>

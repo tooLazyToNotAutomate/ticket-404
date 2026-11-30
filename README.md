@@ -1,0 +1,120 @@
+# Paid. Ticket Not Found.
+
+**Live site:** https://ticket-404.vercel.app
+**A broken link to try:** https://ticket-404.vercel.app/this-does-not-exist
+**Made for:** the haX.baby 404 Hackathon · World: **Old computer, "Insert Disk 404"**
+
+You find a flight to Bali. You pick a window seat. You pay. A green tick says *"Bali, here you come!"*
+Then you press **Download ticket**.
+
+**404.**
+
+## Where the idea came from
+
+We did not want a 404 that only says "oops, you're lost". We wanted one that arrives at the worst
+possible moment.
+
+We started by throwing ideas around: films and series we like, old internet problems from the 1980s
+and 90s, and everyday situations that make people sweat. The one that stayed with us was simple and
+painfully familiar: **the money has gone, and the ticket has not arrived.**
+
+Nobody thinks calmly in that moment. We retry. We refresh. We blame the internet. We hover over
+"pay again". And sometimes the answer is sitting right in front of us while we look everywhere else.
+
+That feeling became the game.
+
+## The lost destination
+
+The missing page is your own boarding pass. The download address, `/tickets/download/BALI-7Q4`,
+really does not exist, so the server answers with a true **HTTP 404**.
+
+Behind the shiny booking site sits one dusty computer from the end of the 1990s. It brings that
+era's habits with it: wild download estimates, someone picking up the phone and killing the dial-up
+connection, "Keyboard not found. Press F1", a frozen window that leaves copies of itself, and a
+printer that will not print in black because it is out of blue.
+
+Meanwhile your friend is calling, the airport is announcing your flight, and your heartbeat gets
+faster.
+
+**The twist:** every panicky click pulls you closer to the screen, so you see less. Press
+**Step back** and the desk slowly appears. The first line on the screen already told you:
+`PRINTER: 1 PAGE PRINTED.` Your ticket was there all along.
+
+You finish with a boarding pass and an **Overthinking Report** of what you actually did.
+
+## Never stranded
+
+- **Home** and **My Trips** stay on screen the whole time. No puzzle has to be solved to leave.
+- Mistype an address and the printer hands you a pass to the closest real page, or to Home.
+- "Pay again" never charges anything. It points you to your booking first, which is good advice in
+  real life too.
+
+## Kind by design
+
+- Sound is **off** until you turn it on, and every spoken line is also written on screen.
+- Everything works with a keyboard or by tapping. Nothing has to be dragged, and no timer can make
+  you lose.
+- Reduced-motion settings are respected, and the layout is made for phones and laptops.
+- Paperwing Air is fictional. The site asks for no name, card or other personal details, and has no
+  trackers.
+
+## How we built it
+
+Plain HTML, CSS and JavaScript. No framework and no libraries. The sound effects are generated in the
+browser, and the voices come from your own device, so they sound a little different everywhere.
+
+We compared several rough ideas first, chose this one, wrote it screen by screen, then built it and
+reworked it after trying it: a more realistic airline site, a real seat map, photos of Bali and more
+tension.
+
+## Run it
+
+You need [Node.js](https://nodejs.org). There is nothing to install.
+
+```
+npm start
+```
+
+Open http://localhost:4050. Run the checks with `npm test`.
+
+## How the 404 works
+
+`public/404.html` is served with HTTP status 404 for **every** missing address, single or nested.
+Vercel does this automatically for a static site (`vercel.json` sets `public` as the output folder),
+and `serve.mjs` does the same on your computer. There is deliberately no rewrite that sends every
+address to the homepage, because missing pages would then return 200.
+
+```
+curl -I https://ticket-404.vercel.app/this-does-not-exist
+curl -I https://ticket-404.vercel.app/a/b/c
+```
+
+| Path | What it holds |
+|---|---|
+| `public/` | The booking pages, photos and `404.html` |
+| `public/js/pc/` | The old computer: story, sounds, voices and ending |
+| `public/js/booking.js`, `address.js` | The booking choices and typo guessing |
+| `serve.mjs`, `test/` | Local server and checks |
+
+## AI disclosure
+
+We used AI openly.
+
+| Tool | What it did |
+|---|---|
+| Claude Code (Claude Sonnet and Claude Opus) | Explained the rules, suggested and ranked ideas, wrote the story script, code, tests and this README from our direction, and tested the site |
+| Gemini | Built rough prototypes of other ideas during the sprint. None of that code is in this project |
+
+## Credits
+
+Code, drawings and sound effects were made during the sprint. Fonts are the ones on your device.
+
+The Bali photos come from Wikimedia Commons (960 px versions, some cropped by the layout):
+
+| Photo | Author | Licence |
+|---|---|---|
+| [Tanah Lot](https://commons.wikimedia.org/wiki/File:Tanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-01.jpg) | CEphoto, Uwe Aranas | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Rice terraces, Bali](https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Kelingking Beach](https://commons.wikimedia.org/wiki/File:Kelingking_Beach_(T-Rex_Bay)_of_Nusa_Penida,_Bali_(2025)_-_img_08.jpg) | Chainwit. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Pura Ulun Danu Bratan](https://commons.wikimedia.org/wiki/File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg) | CEphoto, Uwe Aranas | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Kecak dancers, Uluwatu](https://commons.wikimedia.org/wiki/File:Kecak_dancers_cliffside_Uluwatu.jpg) | Rollan Budi | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |

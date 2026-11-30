@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Trips | Paperwing Air</title>
+    <meta name="description" content="Fly from Delhi to Bali with Paperwing Air, a fictional airline built for a 404 hackathon.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/site.css">
+    <script type="module" src="/js/site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b57d0"/><path d="M5 17 27 7l-8 19-4-7z" fill="#fff"/></svg><span>Paperwing Air</span></a>
+      <nav aria-label="Main"><a href="/">Flights</a><a href="/trips/" data-carry="/trips/" aria-current="page">My Trips</a><a href="/help/">Help</a></nav>
+    </header>
+    <main>
+      <div class="wrap narrow">
+        <h1>My Trips</h1>
+        <article class="card trip">
+          <img src="/img/lake.jpg" width="960" height="640" alt="Temple beside a mountain lake in Bali">
+          <p><span class="status">Paid. Ticket waiting at printer.</span></p>
+          <dl>
+            <div><dt>Booking</dt><dd>BALI-7Q4</dd></div>
+            <div><dt>Route</dt><dd>Delhi to Bali</dd></div>
+            <div><dt>Flight</dt><dd data-fill="flight">Morning, 07:10</dd></div>
+            <div><dt>Seat</dt><dd data-fill="seat">12A</dd></div>
+          </dl>
+        </article>
+        <p><a class="button" href="/">Back to flights</a></p>
+      </div>
+    </main>
+    <footer>
+      <p>Paperwing Air is a fictional airline, made for the haX.baby 404 Hackathon.</p>
+      <p><a href="/credits/">Photo credits</a></p>
+    </footer>
+  </body>
+</html>
