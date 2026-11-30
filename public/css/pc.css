@@ -1288,3 +1288,46 @@ dd {
     transition: none !important;
   }
 }
+
+/* The ways out stay in view, even after scrolling. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--charcoal);
+}
+
+.bar .skip {
+  min-width: 0;
+  background: var(--amber);
+  color: var(--text);
+  border-color: var(--amber);
+}
+
+.bar nav a,
+.bar nav button {
+  white-space: nowrap;
+}
+
+.bar nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 30rem) {
+  .bar nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 0.5rem;
+  }
+
+  .bar nav a,
+  .bar .skip {
+    font-size: 0.9375rem;
+  }
+
+  .bar nav button {
+    min-width: 0;
+    padding: 0 0.5rem;
+  }
+}

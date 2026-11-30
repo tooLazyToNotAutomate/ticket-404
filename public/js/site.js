@@ -92,6 +92,7 @@ if (cabin) {
   cabin.addEventListener("pointerleave", hide);
   cabin.addEventListener("focusout", hide);
   addEventListener("scroll", hide, true);
+  addEventListener("keydown", (event) => event.key === "Escape" && hide());
 }
 
 // The payment page slideshow runs by itself, starting with the chosen view.
@@ -102,7 +103,14 @@ if (track) {
   track.scrollLeft = 0;
 
   let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const toggle = () => (playing = !playing);
+  const pause = document.querySelector("#pause");
+  const label = () => (pause.textContent = playing ? "Pause slideshow" : "Play slideshow");
+  const toggle = () => {
+    playing = !playing;
+    label();
+  };
+  label();
+  pause.addEventListener("click", toggle);
   track.addEventListener("click", toggle);
   track.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;

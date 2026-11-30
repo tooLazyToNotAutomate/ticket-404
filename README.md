@@ -61,6 +61,7 @@ there all along.
 ## Never stranded
 
 - **Home** and **My Trips** stay at the top of the 404 page. No puzzle has to be solved to leave.
+- In a hurry? **Show my ticket** skips the whole story and hands the boarding pass over.
 - Any other missing address works without a booking. The printer hands you a pass to the closest
   page it recognizes, such as My Trips or Help, or to Home.
 - **PAY AGAIN** never charges anything. It points you to your booking first, which is good advice in

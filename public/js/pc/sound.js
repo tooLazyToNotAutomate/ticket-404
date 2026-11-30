@@ -127,6 +127,15 @@ const SOUNDS = {
     tone({ from, at: 1.2 + i * 0.1, length: 0.5, type: "triangle", volume: 0.1 })),
 };
 
+export function preload(ids) {
+  for (const id of ids) {
+    const recording = recordings.get(id);
+    if (!recording || recording.preload === "auto") continue;
+    recording.preload = "auto";
+    recording.load();
+  }
+}
+
 export function playRecording(id, { volume = 1, loop = false } = {}) {
   const audioClip = recordings.get(id);
   if (!enabled || !audioClip) return null;
@@ -262,7 +271,7 @@ export function setSound(on) {
     if (!recordings.size) {
       for (const id of RECORDED) {
         const recording = new Audio();
-        recording.preload = "auto";
+        recording.preload = "none"; // Fetched only when it is about to be used.
         recording.src = `/audio/${id}.mp3`;
         recordings.set(id, recording);
       }

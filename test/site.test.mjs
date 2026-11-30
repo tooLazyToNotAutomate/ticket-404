@@ -3,13 +3,20 @@ import { after, before, test } from "node:test";
 
 import { findGuess, showAddress } from "../public/js/address.js";
 import {
-  SEATS, bookingQuery, isTicketDownload, readBooking, readTraveller,
+  SEATS, bookingQuery, isTicketDownload, readBooking, readTraveller, readTrip, saveTrip,
 } from "../public/js/booking.js";
 import { RECORDED } from "../public/js/pc/recorded.js";
 import { LINES } from "../public/js/pc/story.js";
 import { server } from "../serve.mjs";
 
 let base;
+
+// Node has no tab storage, so the tests provide a small one.
+const stored = new Map();
+globalThis.sessionStorage = {
+  getItem: (key) => stored.get(key) ?? null,
+  setItem: (key, value) => stored.set(key, value),
+};
 
 before(async () => {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -27,7 +34,7 @@ test("real pages and files return 200", async () => {
     "/", "/seat/?flight=night", "/extras/", "/details/", "/boarding-pass/", "/pay/", "/js/pc/recorded.js", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg", "/favicon.ico",
     "/img/food-nasi.jpg", "/img/food-paneer.jpg", "/img/food-satay.jpg", "/img/food-fruit.jpg",
     "/img/hd-beach.jpg", "/img/hd-temple.jpg", "/img/hd-lake.jpg", "/img/hd-uluwatu.jpg", "/img/hd-batur.jpg", "/img/hd-sunset.jpg", 
-    "/img/desk.jpg", "/img/beach.jpg", "/img/temple.jpg", "/img/rice.jpg", "/img/dance.jpg", "/img/lake.jpg",
+    "/img/desk.jpg", "/img/poster.jpg", "/img/sm-beach.jpg", "/img/beach.jpg", "/img/temple.jpg", "/img/rice.jpg", "/img/dance.jpg", "/img/lake.jpg",
     "/js/pc/voice.js",
     "/css/site.css", "/css/pc.css", "/js/site.js", "/js/booking.js", "/js/address.js",
     "/js/pc/main.js", "/js/pc/story.js", "/js/pc/sound.js", "/js/pc/dom.js", "/js/pc/ticket.js",
@@ -66,6 +73,13 @@ test("personal details never travel in the address", async () => {
   const named = [...html.matchAll(/<input[^>]*\sname="(\w+)"/g)].map((match) => match[1]);
   assert.deepEqual(named, ["flight"]);
   assert.deepEqual(readTraveller(), { name: "Demo Traveller", city: "Delhi" });
+});
+
+test("a saved trip keeps its stage and choices", () => {
+  assert.equal(readTrip(), null);
+  const booking = readBooking("?flight=night&seat=14C");
+  saveTrip("found", booking);
+  assert.deepEqual(readTrip(), { stage: "found", booking });
 });
 
 test("only the download address counts as a booked visitor", () => {

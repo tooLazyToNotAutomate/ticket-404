@@ -5,7 +5,7 @@ import { findGuess, showAddress } from "../address.js";
 import { bookingQuery, isTicketDownload, readBooking, saveTrip } from "../booking.js";
 import { button, el } from "./dom.js";
 import {
-  isBlocked, play, setHeartbeat, setMusic, setSound, startComputer, startHum, stopBackground,
+  isBlocked, play, setHeartbeat, setMusic, setSound, preload, startComputer, startHum, stopBackground,
   stopEffect, stopHum,
 } from "./sound.js";
 import { ESTIMATES, GATE_ALERTS, LINES, PRINTER_CLUE, SPAM, THOUGHTS, buildSteps } from "./story.js";
@@ -32,6 +32,7 @@ const SPEAKERS = { friend: "Friend", airport: "Airport", mum: "Mum", system: "Co
 const stage = document.querySelector("#stage");
 const announce = document.querySelector("#announce");
 const soundToggle = document.querySelector("#sound");
+const skipButton = el("button", { type: "button", className: "skip", text: "Show my ticket", hidden: "" });
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const booked = isTicketDownload(location.pathname);
@@ -92,7 +93,7 @@ function buildScene() {
     el(
       "figure",
       { className: "poster", "aria-hidden": "true" },
-      el("img", { src: "/img/beach.jpg", alt: "" }),
+      el("img", { src: "/img/poster.jpg", alt: "", loading: "lazy" }),
       el("figcaption", { text: "BALI. FRIDAY!!" }),
     ),
     el("p", { className: "note", text: "Note to self: CHECK PRINTER" }),
@@ -260,6 +261,12 @@ function hideToasts() {
   view.message.hidden = true;
 }
 
+/** Fetches the next screen's recordings early, so they start on time. */
+function preloadStep(index) {
+  const step = steps[index];
+  if (soundOn && step) preload([`sfx-${step.sound}`, ...step.voices]);
+}
+
 /** Moves to a problem, with its sound, announcement and focus. */
 function goTo(index, reply = "", effect) {
   state.step = index;
@@ -268,6 +275,7 @@ function goTo(index, reply = "", effect) {
   const title = drawWindow();
   drawSurroundings();
   playStep(effect);
+  preloadStep(index + 1);
   say(`${reply} ${steps[index].title}. ${steps[index].text} ${state.line}`.trim());
   title.focus({ preventScroll: true });
 }
@@ -356,13 +364,16 @@ function zoomOut() {
     view.paper.focus({ preventScroll: true });
     view.paper.scrollIntoView({ block: "nearest" });
   } else {
-    say("You step back. More of the table is visible.");
+    say(state.zoom === 1
+      ? "You step back again. The printer is close. Step back once more."
+      : "You step back. More of the desk is visible.");
   }
 }
 
 function pickUp() {
   state.done = true;
   if (booked) saveTrip("found", context.booking);
+  skipButton.hidden = true;
   stopBackground();
   play("printer");
   setMusic("win");
@@ -378,6 +389,17 @@ function pickUp() {
   setTimeout(showEnding, EJECT_MS);
 }
 
+/** The way out for anyone who would rather not play: the ticket, straight away. */
+function skipToTicket() {
+  if (state.done) return;
+  state.done = true;
+  state.skipped = true;
+  saveTrip("found", context.booking);
+  skipButton.hidden = true;
+  stopBackground();
+  showEnding();
+}
+
 function showEnding() {
   stage.inert = false;
   const { section, heading } = buildEnding({ ...context, ...state, onRestart: restart });
@@ -389,10 +411,12 @@ function showEnding() {
 
 function begin() {
   state = freshState();
+  skipButton.hidden = !booked;
   buildScene();
   drawWindow();
   drawSurroundings();
   playStep();
+  say(`${steps[0].title}. ${steps[0].text} ${state.line}`);
 }
 
 function restart() {
@@ -460,6 +484,8 @@ if (context.guess) {
   const link = el("a", { href: context.guess.href, text: `Did you mean ${context.guess.label}?` });
   soundToggle.before(link);
 }
+soundToggle.before(skipButton);
+skipButton.addEventListener("click", skipToTicket);
 soundToggle.hidden = false;
 soundToggle.addEventListener("click", toggleSound);
 begin();

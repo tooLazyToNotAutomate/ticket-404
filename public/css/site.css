@@ -1530,3 +1530,31 @@ footer a {
     flex: 0 0 auto;
   }
 }
+
+/* The slideshow button appears when a keyboard reaches it; a tap on the picture also pauses. */
+.pause {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pause:focus-visible {
+  width: auto;
+  height: 44px;
+  padding: 0 1rem;
+  clip-path: none;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  font: 700 1rem system-ui, sans-serif;
+}
+
+.slides picture {
+  display: contents;
+}

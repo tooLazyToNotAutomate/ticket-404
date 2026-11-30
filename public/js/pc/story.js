@@ -64,10 +64,10 @@ export function buildSteps({ booked, typed }) {
   return [
     {
       id: "opening",
-      title: booked ? "Payment: found. Ticket: 404." : "File not found",
+      title: booked ? "Payment: found. Ticket: 404." : "This page does not exist",
       text: booked
         ? "Your payment went through, but the ticket download is missing. Check My Trips before paying again."
-        : `The ticket computer has looked for ${typed}. Briefly.`,
+        : `There is no page at ${typed}. Nothing is wrong with your device. Home is at the top.`,
       choices: [{ label: booked ? "Download again" : "Search again", sound: "printer" }],
       voices: ["friend1"],
       sound: "error",

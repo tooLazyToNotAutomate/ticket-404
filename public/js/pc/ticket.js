@@ -96,10 +96,14 @@ function exits({ booked, booking, guess, onRestart }) {
 export function buildEnding(context) {
   const heading = el("h1", {
     tabindex: "-1",
-    text: context.panic === 0 ? "You looked at the printer." : "Found it! It was in the printer.",
+    text: context.skipped
+      ? "Here is your ticket."
+      : context.panic === 0 ? "You looked at the printer." : "Found it! It was in the printer.",
   });
   const line =
-    context.panic === 0
+    context.skipped
+      ? "It had been waiting in the printer the whole time."
+      : context.panic === 0
       ? "Nobody looks at the printer."
       : `You fought ${context.panic} error${context.panic === 1 ? "" : "s"}. It was 12 cm away.`;
 
