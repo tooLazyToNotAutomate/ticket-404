@@ -164,5 +164,3 @@ The photos below come from Wikimedia Commons (resized, and some cropped by the l
 | [Uluwatu temple](https://commons.wikimedia.org/wiki/File:Kuta_Bali_Indonesia_Pura-Luhur-Uluwatu-04.jpg) | CEphoto, Uwe Aranas | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Sunrise at Mount Batur](https://commons.wikimedia.org/wiki/File:Sunrise_at_Mt_Batur,_Bali.jpg) | Olderthangoogle | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Kuta sunset](https://commons.wikimedia.org/wiki/File:Sunset,_Kuta,_Bali,_Indonesia,_20220825_1752_0877.jpg) | Jakub Hałun | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-
-The nasi goreng photo was supplied by our team, who state they hold the rights to it.
