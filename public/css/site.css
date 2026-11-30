@@ -1442,7 +1442,7 @@ footer a {
     min-height: 44px;
   }
 
-  .details .dock .button {
+  .details .actions .button {
     padding-inline: 0.9rem;
   }
 }
@@ -1506,5 +1506,27 @@ footer a {
   .boarding {
     border: 2px solid #111;
     print-color-adjust: exact;
+  }
+}
+
+/* The details buttons sit at the foot of the card. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.actions .button {
+  flex: 1 1 12rem;
+  max-width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .actions .button {
+    flex: 0 0 auto;
   }
 }
