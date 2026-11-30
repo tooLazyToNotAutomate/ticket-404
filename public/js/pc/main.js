@@ -14,6 +14,8 @@ import { speak, stopVoice } from "./voice.js";
 
 const START_ZOOM = 2;
 const MAX_ZOOM = 3;
+const START_NEAR = 2;
+const MAX_NEAR = 12; // Presses it takes to be right up against the screen.
 const GATE_MINUTES = 12;
 const MOVES_TO_UNFREEZE = 3;
 const PAYS_PER_LOOP = 3;
@@ -50,7 +52,7 @@ const timers = {};
 
 function freshState() {
   return {
-    step: 0, zoom: START_ZOOM, panic: 0, payAgain: 0, presses: 0, loops: 0, dodges: 0,
+    step: 0, zoom: START_ZOOM, near: START_NEAR, panic: 0, payAgain: 0, presses: 0, loops: 0, dodges: 0,
     theory: "", thought: THOUGHTS[0], line: "", reply: "", done: false,
   };
 }
@@ -185,6 +187,8 @@ function drawSurroundings() {
   const atDesk = state.zoom === 0;
   const minutes = Math.max(1, GATE_MINUTES - state.panic);
   view.scene.dataset.zoom = state.zoom;
+  // The desk picture creeps closer with every press.
+  view.scene.style.setProperty("--near", (1.1 + (0.36 * state.near) / MAX_NEAR).toFixed(3));
   view.buzz.hidden = state.panic !== 1; // The printer speaks up after the first retry.
   view.thought.textContent = atDesk ? "…Wait. Is that a printer?" : state.thought;
   view.clock.textContent = `⏰ Gate closes in ${minutes} min`;
@@ -274,6 +278,7 @@ function panic() {
   state.theory = state.thought;
   state.thought = THOUGHTS[state.panic % THOUGHTS.length];
   state.zoom = Math.min(MAX_ZOOM, state.zoom + 1);
+  state.near = Math.min(MAX_NEAR, state.near + 1);
   if (state.panic > 1) {
     gateAlert();
     spam(Math.min(4, 1 + state.loops + Math.floor(state.panic / 5)));
@@ -340,6 +345,7 @@ function payAgain() {
 
 function zoomOut() {
   state.zoom = Math.max(0, state.zoom - 1);
+  state.near = Math.floor(state.near / 2);
   drawSurroundings();
   if (state.zoom === 0) {
     stopBackground();
