@@ -1167,3 +1167,76 @@ dd {
     bottom: 6.75rem;
   }
 }
+
+/* The ticket sliding out when it is picked up. */
+.ejecting .pickup {
+  animation: eject 900ms ease-in forwards;
+}
+
+@keyframes eject {
+  to {
+    translate: 0 70%;
+    scale: 1.2;
+  }
+}
+
+/* Wide screens: the boarding pass waits in the front tray and slides further out. */
+@media (min-width: 60rem) {
+  .photo {
+    transform-origin: 40% 34%;
+  }
+
+  .scene[data-zoom="3"] .photo {
+    scale: 1.45;
+  }
+
+  .scene[data-zoom] .photo .pickup {
+    top: 70.5%;
+    left: 71.5%;
+    align-items: flex-start;
+    width: 14.5%;
+    height: 5.5%;
+    padding: 0;
+    overflow: hidden;
+    background:
+      linear-gradient(#0b57d0 0 0) top / 100% 18% no-repeat,
+      repeating-linear-gradient(90deg, #111 0 3px, #fff 3px 7px, #111 7px 13px, #fff 13px 16px)
+        bottom 6px left 12px / 45% 38% no-repeat,
+      #fdfbf4;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 8px 14px rgb(0 0 0 / 55%);
+    transition: height 450ms ease-out;
+  }
+
+  .scene[data-zoom="1"] .photo .pickup {
+    height: 9%;
+  }
+
+  .scene[data-zoom="0"] .photo .pickup {
+    height: 15%;
+    align-items: center;
+    box-shadow: 0 0 0 6px var(--green), 0 0 40px 12px rgb(157 255 122 / 60%);
+  }
+
+  .scene.ejecting .photo .pickup {
+    animation: eject 900ms ease-in forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-zoom] .photo .pickup {
+    transition: none;
+  }
+}
+
+/* The printer clue sits at the foot of the screen, clear of the pop-up messages. */
+@media (min-width: 60rem) {
+  .scene .photo .clue {
+    top: auto;
+    bottom: 0.4rem;
+  }
+
+  .scene .photo .screen {
+    padding: 0.5rem 0.5rem 2.2rem;
+  }
+}

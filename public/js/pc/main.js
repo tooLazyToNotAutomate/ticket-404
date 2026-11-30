@@ -24,6 +24,7 @@ const CHIME_MS = 240;
 const ALERT_MS = 3200;
 const MESSAGE_MS = 5500;
 const BLOCK_CHECK_MS = 800;
+const EJECT_MS = 900;
 const SPEAKERS = { friend: "Friend", airport: "Airport", mum: "Mum", system: "Computer" };
 
 const stage = document.querySelector("#stage");
@@ -81,7 +82,7 @@ function buildScene() {
   );
 
   const paper = button("", pickUp, "pickup");
-  const paperLabel = el("span", { text: "Something white by the printer" });
+  const paperLabel = el("span", { text: "Something in the printer tray" });
   paper.append(paperLabel);
   const side = el(
     "div",
@@ -123,7 +124,7 @@ function drawWindow() {
   const title = el("h2", { tabindex: "-1", text: step.title });
   const body = el("div", { className: "window-body" });
   if (state.reply) body.append(el("p", { className: "reply", text: state.reply }));
-  body.append(el("p", { text: step.text }));
+  body.append(step.id === "opening" && context.booked ? reassurance() : el("p", { text: step.text }));
   if (step.id === "download") body.append(estimate());
   if (step.id === "peak" && state.payAgain > 0) body.append(payWarning());
 
@@ -160,6 +161,16 @@ function estimate() {
   return el("p", { className: "estimate", text: shown });
 }
 
+/** The plain facts first, for anyone who just wants to leave. */
+function reassurance() {
+  return el(
+    "p",
+    {},
+    document.createTextNode("Your payment went through, but the ticket download is missing. "),
+    el("a", { href: `/trips/${bookingQuery(context.booking)}`, text: "Check My Trips before paying again." }),
+  );
+}
+
 function payWarning() {
   return el(
     "p",
@@ -174,13 +185,13 @@ function drawSurroundings() {
   const atDesk = state.zoom === 0;
   const minutes = Math.max(1, GATE_MINUTES - state.panic);
   view.scene.dataset.zoom = state.zoom;
-  view.buzz.hidden = state.step > 0;
+  view.buzz.hidden = state.panic !== 1; // The printer speaks up after the first retry.
   view.thought.textContent = atDesk ? "…Wait. Is that a printer?" : state.thought;
   view.clock.textContent = `⏰ Gate closes in ${minutes} min`;
   view.clock.classList.toggle("urgent", minutes <= 6);
   view.stepBack.disabled = atDesk;
   view.stepBack.classList.toggle("hint", !atDesk && state.panic >= HINT_AFTER);
-  view.paperLabel.textContent = atDesk ? "Pick up the paper" : "Something white by the printer";
+  view.paperLabel.textContent = atDesk ? "Pick up your ticket" : "Something in the printer tray";
 }
 
 /** Shows a message that pops up over everything, then leaves by itself. */
@@ -335,7 +346,7 @@ function zoomOut() {
     hideToasts();
     view.popups.replaceChildren();
     startHum();
-    say("Everything goes quiet. Is that a printer? You can pick up the paper.");
+    say("Everything goes quiet. Is that a printer? You can pick up your ticket.");
     view.paper.focus({ preventScroll: true });
     view.paper.scrollIntoView({ block: "nearest" });
   } else {
@@ -349,6 +360,20 @@ function pickUp() {
   stopBackground();
   play("printer");
   setMusic("win");
+  if (reducedMotion.matches) return showEnding();
+
+  hideToasts();
+  view.popups.replaceChildren();
+  view.buzz.hidden = true;
+  view.scene.dataset.zoom = 0;
+  view.scene.classList.add("ejecting");
+  stage.inert = true; // Nothing else can be pressed while the paper is moving.
+  say("Your ticket slides out of the printer.");
+  setTimeout(showEnding, EJECT_MS);
+}
+
+function showEnding() {
+  stage.inert = false;
   const { section, heading } = buildEnding({ ...context, ...state, onRestart: restart });
   stage.replaceChildren(section);
   say(heading.textContent);
@@ -392,7 +417,7 @@ function toggleSound() {
   if (state.done) return setMusic("win");
   if (state.zoom === 0) return startHum();
 
-  playStep(onOpening ? "printer" : undefined);
+  playStep();
   startPanicAudio();
   if (onOpening) view.dialog.querySelector(".choices button").focus({ preventScroll: true });
 }

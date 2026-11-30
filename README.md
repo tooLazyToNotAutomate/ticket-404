@@ -13,8 +13,8 @@ Made for the haX.baby 404 Hackathon. World: **Old computer, "Insert Disk 404"**.
 1. On the [home page](https://ticket-404.vercel.app), choose a flight.
 2. Select **Autofill demo details** (or leave the fields empty), continue, and pay. No card is needed.
 3. Enjoy **CONFIRMED!**, then select **Download your ticket**. That address does not exist.
-4. Select **Turn sound on**, then fight the errors. Or select **Step back** until you can pick up the
-   paper by the printer.
+4. Select **Turn sound on**, then fight the errors. Or select **Step back** until you can pick up your
+   ticket from the printer.
 5. Select **Check in: choose seat**, pick a seat, a meal and a first view, and get your boarding pass.
 
 ## Where the idea came from
