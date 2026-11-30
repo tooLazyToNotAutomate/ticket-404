@@ -5,7 +5,8 @@ import { findGuess, showAddress } from "../address.js";
 import { bookingQuery, isTicketDownload, readBooking } from "../booking.js";
 import { button, el } from "./dom.js";
 import {
-  isBlocked, play, setHeartbeat, setMusic, setSound, startHum, stopClips, stopHeartbeat, stopHum,
+  isBlocked, play, setHeartbeat, setMusic, setSound, startComputer, startHum, stopClips,
+  stopComputer, stopHeartbeat, stopHum,
 } from "./sound.js";
 import { ESTIMATES, GATE_ALERTS, LINES, PRINTER_CLUE, SPAM, THOUGHTS, buildSteps } from "./story.js";
 import { buildEnding } from "./ticket.js";
@@ -222,6 +223,7 @@ function silence() {
   stopVoice();
   stopHeartbeat();
   stopHum();
+  stopComputer();
   stopClips();
 }
 
@@ -251,6 +253,7 @@ function panic() {
   stopHum();
   setHeartbeat(state.panic);
   setMusic("panic");
+  startComputer();
   if (state.panic > 1) {
     gateAlert();
     spam(Math.min(4, 1 + state.loops + Math.floor(state.panic / 5)));
@@ -372,8 +375,14 @@ function toggleSound() {
   playStep();
   setHeartbeat(state.panic);
   setMusic("panic");
+  startComputer();
   if (onOpening) view.dialog.querySelector(".choices button").focus({ preventScroll: true });
 }
+
+// Every button and link makes a small "tink" when sound is on.
+document.addEventListener("click", (event) => {
+  if (event.target.closest("button, a")) play("tink");
+});
 
 // The real F1 key works on the "Keyboard not found" screen only.
 document.addEventListener("keydown", (event) => {

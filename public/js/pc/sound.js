@@ -3,7 +3,8 @@
 
 import { RECORDED } from "./recorded.js";
 
-const MUSIC_VOLUME = 0.22;
+const MUSIC_VOLUME = 0.18;
+const EFFECT_VOLUME = 0.55; // Leaves room for the voices.
 const clips = new Set();
 let music = null;
 
@@ -14,6 +15,7 @@ let output = null;
 let enabled = false;
 let hum = null;
 let heartbeat = null;
+let computer = null;
 
 function envelope(node, start, length, volume) {
   const gain = audio.createGain();
@@ -60,6 +62,11 @@ function pair(a, b, at, length, volume = 0.07) {
 }
 
 const SOUNDS = {
+  // The little bell-like tap of every button.
+  tink: () => {
+    tone({ from: 2350, length: 0.09, type: "triangle", volume: 0.09 });
+    tone({ from: 3520, at: 0.015, length: 0.06, type: "sine", volume: 0.04 });
+  },
   click: () => noise({ length: 0.02, frequency: 2800 }),
   startup: () => [262, 392, 523, 659, 784].forEach((from, i) =>
     tone({ from, at: i * 0.12, length: 0.8, type: "triangle" })),
@@ -112,6 +119,7 @@ export function play(name) {
   if (!enabled) return;
   if (!RECORDED.includes(`sfx-${name}`)) return SOUNDS[name]();
   const effect = clip(`sfx-${name}`);
+  effect.volume = EFFECT_VOLUME;
   clips.add(effect);
   effect.addEventListener("ended", () => clips.delete(effect));
 }
@@ -132,6 +140,47 @@ export function stopClips() {
   music = null;
   for (const effect of clips) effect.pause();
   clips.clear();
+}
+
+/** Hard drive chatter, with the odd beep. */
+function chatter() {
+  repeat(3 + Math.floor(Math.random() * 7), (i) => noise({
+    at: i * 0.07 + Math.random() * 0.04,
+    length: 0.03,
+    frequency: 700 + Math.random() * 2400,
+    volume: 0.09,
+  }));
+  if (Math.random() < 0.2) tone({ from: 1046, at: 0.8, length: 0.12, volume: 0.025 });
+}
+
+export function stopComputer() {
+  if (!computer) return;
+  clearInterval(computer.timer);
+  for (const source of computer.sources) source.stop();
+  computer = null;
+}
+
+/** The room tone of an old computer: a whirring fan, a thin whine and a busy disk. */
+export function startComputer() {
+  if (!enabled || computer) return;
+  const buffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+  const fan = audio.createBufferSource();
+  Object.assign(fan, { buffer, loop: true });
+  const muffle = audio.createBiquadFilter();
+  muffle.frequency.value = 320; // A low-pass filter: only the rumble remains.
+  const fanVolume = audio.createGain();
+  fanVolume.gain.value = 0.07;
+  fan.connect(muffle).connect(fanVolume).connect(output);
+  const whine = audio.createOscillator();
+  whine.frequency.value = 5200;
+  const whineVolume = audio.createGain();
+  whineVolume.gain.value = 0.0016;
+  whine.connect(whineVolume).connect(output);
+  fan.start();
+  whine.start();
+  computer = { sources: [fan, whine], timer: setInterval(chatter, 1700) };
 }
 
 function beat() {
@@ -185,6 +234,7 @@ export function setSound(on) {
   } else {
     stopHum();
     stopHeartbeat();
+    stopComputer();
     stopClips();
     audio?.suspend();
   }
