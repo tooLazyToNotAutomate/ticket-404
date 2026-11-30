@@ -1,108 +1,134 @@
 # Paid. Ticket Not Found.
 
-**Live site:** https://ticket-404.vercel.app
-**A broken link to try:** https://ticket-404.vercel.app/this-does-not-exist
-**Made for:** the haX.baby 404 Hackathon · World: **Old computer, "Insert Disk 404"**
+A 404 page you hit at the worst possible moment: you have just paid for a flight to Bali, and your
+ticket is missing. An old computer takes over, and the more you panic, the less you can see.
 
-You find a flight to Bali. You add your details (or tap autofill). You pay. A green tick says *"Bali, here you come!"*
-Then you press **Download ticket**.
+**[Open the live site](https://ticket-404.vercel.app)** ·
+**[Go straight to a broken link](https://ticket-404.vercel.app/this-does-not-exist)**
 
-**404.**
+Made for the haX.baby 404 Hackathon. World: **Old computer, "Insert Disk 404"**.
+
+## Try it in two minutes
+
+1. On the [home page](https://ticket-404.vercel.app), choose a flight.
+2. Select **Autofill demo details** (or leave the fields empty), continue, and pay. No card is needed.
+3. Enjoy **CONFIRMED!**, then select **Download your ticket**. That address does not exist.
+4. Select **Turn sound on**, then fight the errors. Or select **Step back** until you can pick up the
+   paper by the printer.
+5. Select **Check in: choose seat**, pick a seat, a meal and a first view, and get your boarding pass.
 
 ## Where the idea came from
 
-We did not want a 404 that only says "oops, you're lost". We wanted one that arrives at the worst
-possible moment.
+We did not want a 404 that only says "oops, you're lost".
 
-We started by throwing ideas around: films and series we like, old internet problems from the 1980s
-and 90s, and everyday situations that make people sweat. The one that stayed with us was simple and
+We started by throwing ideas around: films and series we like, internet problems from the 1980s and
+90s, and everyday situations that make people sweat. The one that stayed with us was simple and
 painfully familiar: **the money has gone, and the ticket has not arrived.**
 
 Nobody thinks calmly in that moment. We retry. We refresh. We blame the internet. We hover over
-"pay again". And sometimes the answer is sitting right in front of us while we look everywhere else.
+"pay again". And sometimes the answer is right in front of us while we look everywhere else.
 
 That feeling became the game.
 
 ## The lost destination
 
-The missing page is your own boarding pass. The download address, `/tickets/download/BALI-7Q4`,
-really does not exist, so the server answers with a true **HTTP 404**.
+The missing page is your own boarding pass. The download address, `/tickets/download/BALI-7Q4`, has
+no file behind it, so the server answers with a real **HTTP 404**.
 
-Behind the shiny booking site sits one dusty computer from the end of the 1990s. It brings that
-era's habits with it: wild download estimates, someone picking up the phone and killing the dial-up
-connection, "Keyboard not found. Press F1", a frozen window that leaves copies of itself, and a
-printer that will not print in black because it is out of blue.
+Behind the bright booking site sits one dusty computer from the end of the 1990s, and it brings that
+era's habits with it:
 
-Meanwhile your friend is calling, gate warnings jump onto the screen, error boxes pile up, a red
-**Pay again** button dodges your mouse, and the whole nightmare loops until you stop.
+- a download estimate that jumps from minutes to thousands of years
+- Mum picking up the phone and cutting the dial-up connection
+- "Keyboard not found. Press F1"
+- a frozen window that leaves copies of itself
+- a printer that cannot print in black because it is out of blue
 
-**The twist:** every panicky click pulls you closer to the screen, so you see less. Press
-**Step back** and the desk slowly appears. The first line on the screen already told you:
-`PRINTER: 1 PAGE PRINTED.` Your ticket was there all along.
+Your friend keeps calling, the airport keeps announcing your flight, error boxes pile up, a red
+**PAY AGAIN** button dodges your mouse, and the whole nightmare loops until you stop.
 
-## What is behind the 404
+**The twist:** every panicky click pulls you closer to the screen. **Step back** and the desk slowly
+appears. The first line on the screen already told you: `PRINTER: 1 PAGE PRINTED.` Your ticket was
+there all along.
 
-Something you actually need. The printer holds your real boarding pass: passenger, flight, boarding
-time and gate. Finding it opens **check-in**, where you choose your seat on the plane, your meal and
-your first view of Bali, then save the final boarding pass. An **Overthinking Report** shows what you
-did along the way.
+## What the 404 gives back
+
+- **Your boarding pass**, with passenger, flight, boarding time and gate.
+- **Check-in**: a seat on the plane, a meal and your first view of Bali, followed by a final boarding
+  pass you can save or print.
+- **An Overthinking Report** of how many errors you fought on the way.
 
 ## Never stranded
 
-- **Home** and **My Trips** stay on screen the whole time. No puzzle has to be solved to leave.
-- Mistype an address and the printer hands you a pass to the closest real page, or to Home.
-- "Pay again" never charges anything. It points you to your booking first, which is good advice in
+- **Home** and **My Trips** stay at the top of the 404 page. No puzzle has to be solved to leave.
+- Any other missing address works without a booking. The printer hands you a pass to the closest
+  page it recognizes, such as My Trips or Help, or to Home.
+- **PAY AGAIN** never charges anything. It points you to your booking first, which is good advice in
   real life too.
 
 ## Kind by design
 
-- Sound is **off** until you turn it on, and every spoken line is also written on screen.
-- The dodging button only dodges a mouse, a few times. Keyboard and touch users can always press it,
-  and **Step back** never moves.
-- Everything works with a keyboard or by tapping. Nothing has to be dragged, and no timer can make
-  you lose.
-- Reduced-motion settings are respected, and the layout is made for phones and laptops.
-- Paperwing Air is fictional. Typing details is optional. Your name and city stay in your browser tab
-  only, email and phone are never kept, nothing is sent anywhere, and nothing appears in the address.
-  There are no card fields and no trackers.
+- Sound is **off** until you turn it on, and every spoken line also appears on screen.
+- The red button dodges only a mouse, and only a few times. **Step back** never moves.
+- Actions are ordinary buttons and links, so they work by keyboard or tap. No timer can make you lose.
+- If your device asks for reduced motion, the animations and automatic slideshow stop.
+- Paperwing Air is fictional. Typing details is optional. Your name and city stay in your browser tab,
+  email and phone are not saved, nothing you type is sent anywhere or put in the address, and there
+  are no card fields or trackers.
 
 ## How we built it
 
-Plain HTML, CSS and JavaScript. No framework and no libraries. Voices, music and most sound effects
-were made with ElevenLabs; the rest are generated in the browser.
+Plain HTML, CSS and JavaScript, with no framework and no libraries. We compared several rough ideas,
+chose this one, wrote it screen by screen, then reworked it after trying it: a more realistic airline
+site, a plane-shaped seat map, photos of Bali, real voices and more tension.
 
-We compared several rough ideas first, chose this one, wrote it screen by screen, then built it and
-reworked it after trying it: a more realistic airline site, a real seat map, photos of Bali and more
-tension.
+## Run it on your computer
 
-## Run it
+You need [Node.js](https://nodejs.org) (checked with version 26). There are no packages to install.
 
-You need [Node.js](https://nodejs.org). There is nothing to install.
-
-```
+```bash
+git clone https://github.com/tooLazyToNotAutomate/ticket-404.git
+cd ticket-404
 npm start
 ```
 
-Open http://localhost:4050. Run the checks with `npm test`.
+Open <http://localhost:4050>. To use another port, set the `PORT` environment variable.
+
+Run the checks from the same folder:
+
+```bash
+npm test
+```
 
 ## How the 404 works
 
-`public/404.html` is served with HTTP status 404 for **every** missing address, single or nested.
-Vercel does this automatically for a static site (`vercel.json` sets `public` as the output folder),
-and `serve.mjs` does the same on your computer. There is deliberately no rewrite that sends every
-address to the homepage, because missing pages would then return 200.
+Every missing address, single or nested, gets `public/404.html` **with status 404**. There is no
+redirect, and no rewrite that sends unknown addresses to the home page, because that would return 200.
 
-```
+- **On Vercel:** `vercel.json` publishes the `public` folder as a static site, and Vercel serves its
+  `404.html` for missing files.
+- **Locally:** `serve.mjs` does the same.
+
+Check the live site (in Windows PowerShell, type `curl.exe` instead of `curl`):
+
+```bash
 curl -I https://ticket-404.vercel.app/this-does-not-exist
 curl -I https://ticket-404.vercel.app/a/b/c
 ```
 
-| Path | What it holds |
+The first line of each response should report `404`.
+
+## Where to make changes
+
+| To change | Open |
 |---|---|
-| `public/` | The booking pages, photos and `404.html` |
-| `public/js/pc/` | The old computer: story, sounds, voices and ending |
-| `public/js/booking.js`, `address.js` | The booking choices and typo guessing |
-| `serve.mjs`, `test/` | Local server and checks |
+| Booking pages | `public/` and `public/js/site.js` |
+| Flights, seats, meals and views | `public/js/booking.js` (the HTML pages list them too) |
+| The story and spoken words | `public/js/pc/story.js` |
+| How the old computer behaves | `public/js/pc/main.js` |
+| Sound, voices and music | `public/js/pc/sound.js`, `voice.js` and `public/audio/` |
+| Typo guessing | `public/js/address.js` |
+| Checks | `test/site.test.mjs` |
 
 ## AI disclosure
 
@@ -112,18 +138,18 @@ We used AI openly.
 |---|---|
 | Claude Code (Claude Sonnet and Claude Opus) | Explained the rules, suggested and ranked ideas, wrote the story script, code, tests and this README from our direction, and tested the site |
 | OpenAI Codex (gpt-6.2-sol) | Fixed the audio timing so sounds follow each button press |
-| ElevenLabs | Generated the spoken lines (text to speech), recorded-style sound effects and the two music loops from our written lines and descriptions |
+| ElevenLabs | Generated the spoken lines, sound effects and two music loops from our written lines and descriptions |
 | Gemini | Built rough prototypes of other ideas during the sprint. None of that code is in this project |
 
 ## Credits
 
-Code and drawings were made during the sprint. Voices, sound effects and music in `public/audio/`
-were generated during the sprint with [ElevenLabs](https://elevenlabs.io); the button taps, computer
-noises and heartbeat are generated by our code. Fonts are the ones on your device.
+Code and drawings were made during the sprint. Fonts are the ones on your device. The files in
+`public/audio/` were generated during the sprint with [ElevenLabs](https://elevenlabs.io). Button
+taps, computer noises, the heartbeat and the airport chime are generated by our code.
 
-The photos come from Wikimedia Commons (resized versions, some cropped by the layout):
+The photos below come from Wikimedia Commons (resized, and some cropped by the layout):
 
-| Photo | Author | Licence |
+| Photo | Author | License |
 |---|---|---|
 | [Tanah Lot](https://commons.wikimedia.org/wiki/File:Tanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-01.jpg) | CEphoto, Uwe Aranas | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Rice terraces, Bali](https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -137,4 +163,4 @@ The photos come from Wikimedia Commons (resized versions, some cropped by the la
 | [Sunrise at Mount Batur](https://commons.wikimedia.org/wiki/File:Sunrise_at_Mt_Batur,_Bali.jpg) | Olderthangoogle | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Kuta sunset](https://commons.wikimedia.org/wiki/File:Sunset,_Kuta,_Bali,_Indonesia,_20220825_1752_0877.jpg) | Jakub Hałun | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-Nasi goreng photo: supplied by our team, who state they hold the rights to it.
+The nasi goreng photo was supplied by our team, who state they hold the rights to it.
