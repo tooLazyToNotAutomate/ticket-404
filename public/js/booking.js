@@ -15,17 +15,17 @@ export const SEATS = [
   "15A", "15B", "15F", "16C", "16D", "16E", "16F",
 ];
 
-// Rows with extra space, and what they add to the fare.
+// Rows with extra space.
 const SEAT_EXTRAS = {
-  8: { label: "Front row", price: 599 },
-  12: { label: "Extra legroom", price: 899 },
+  8: "Front row",
+  12: "Extra legroom",
 };
 
 export const MEALS = {
-  veg: { name: "Nasi goreng with egg", price: 0 },
-  paneer: { name: "Paneer tikka bowl", price: 299 },
-  satay: { name: "Chicken satay and rice", price: 349 },
-  fruit: { name: "Tropical fruit box", price: 199 },
+  veg: { name: "Nasi goreng with egg" },
+  paneer: { name: "Paneer tikka bowl" },
+  satay: { name: "Chicken satay and rice" },
+  fruit: { name: "Tropical fruit box" },
 };
 
 export const VIEWS = {
@@ -58,17 +58,15 @@ export function bookingQuery(booking) {
   return `?${new URLSearchParams(booking)}`;
 }
 
-/** What the seat's row offers: its view side, any extra space and what that costs. */
+/** Where the seat is, and whether its row has extra space. Every seat is included. */
 export function seatInfo(seat) {
   const letter = seat.at(-1);
   const place = { A: "Window", F: "Window", C: "Aisle", D: "Aisle" }[letter] ?? "Middle";
   const side = "ABC".includes(letter) ? "left side" : "right side";
-  const extra = SEAT_EXTRAS[parseInt(seat, 10)] ?? { label: "Standard", price: 0 };
-  return { ...extra, description: `${place}, ${side}` };
-}
-
-export function totalPrice({ flight, seat, meal }) {
-  return FLIGHTS[flight].price + seatInfo(seat).price + MEALS[meal].price;
+  return {
+    label: SEAT_EXTRAS[parseInt(seat, 10)] ?? "Standard",
+    description: `${place}, ${side}`,
+  };
 }
 
 export const rupees = (amount) => `₹${amount.toLocaleString("en-IN")}`;
@@ -76,4 +74,35 @@ export const rupees = (amount) => `₹${amount.toLocaleString("en-IN")}`;
 /** True only for the "Download ticket" address, which has no file behind it. */
 export function isTicketDownload(pathname) {
   return pathname.replace(/\/$/, "") === `/tickets/download/${BOOKING_CODE}`;
+}
+
+// The traveller's name and city stay in this browser tab, and are gone when it closes.
+// Email and phone are never kept at all.
+const TRAVELLER_KEY = "traveller";
+export const DEMO_TRAVELLER = {
+  first: "Demo", last: "Traveller", city: "Delhi", email: "demo@example.com", phone: "00000 00000",
+};
+
+export function saveTraveller({ first, last, city }) {
+  try {
+    sessionStorage.setItem(TRAVELLER_KEY, JSON.stringify({ first, last, city }));
+  } catch (error) {
+    console.warn("This browser will not keep the name between pages", error);
+  }
+}
+
+/** The name and city to show, falling back to the demo traveller for anything left empty. */
+export function readTraveller() {
+  let saved = {};
+  try {
+    saved = JSON.parse(sessionStorage.getItem(TRAVELLER_KEY)) ?? {};
+  } catch (error) {
+    console.warn("No saved name to show", error);
+  }
+  const pick = (key) => String(saved[key] ?? "").trim() || DEMO_TRAVELLER[key];
+  const named = String(saved.first ?? "").trim() || String(saved.last ?? "").trim();
+  const name = named
+    ? `${saved.first ?? ""} ${saved.last ?? ""}`.trim()
+    : `${DEMO_TRAVELLER.first} ${DEMO_TRAVELLER.last}`;
+  return { name, city: pick("city") };
 }

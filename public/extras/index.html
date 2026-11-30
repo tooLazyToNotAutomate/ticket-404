@@ -14,9 +14,9 @@
       <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b57d0"/><path d="M5 17 27 7l-8 19-4-7z" fill="#fff"/></svg><span>Paperwing Air</span></a>
       <nav aria-label="Main"><a href="/">Flights</a><a href="/trips/" data-carry="/trips/">My Trips</a><a href="/help/">Help</a></nav>
     </header>
-    <ol class="steps" aria-label="Booking progress"><li class="done">Flight</li><li class="done">Seat</li><li aria-current="step">Extras</li><li>Pay</li><li>Ticket</li></ol>
+    <ol class="steps" aria-label="Progress"><li class="done">Seat</li><li aria-current="step">Meal and view</li><li>Boarding pass</li></ol>
     <main>
-      <form class="stage" action="/pay/" method="get">
+      <form class="stage" action="/boarding-pass/" method="get">
         <input type="hidden" name="flight" value="morning">
         <input type="hidden" name="seat" value="12A">
         <div class="headline"><h1>Now the fun part.</h1><p>Seat <b data-fill="seat">12A</b> is yours.</p></div>
@@ -24,11 +24,11 @@
             <label class="pick meal"><input type="radio" name="meal" value="veg" checked>
               <img src="/img/food-nasi.jpg" alt=""><b>Nasi goreng with egg</b><small>Included</small></label>
             <label class="pick meal"><input type="radio" name="meal" value="paneer">
-              <img src="/img/food-paneer.jpg" alt=""><b>Paneer tikka bowl</b><small>+₹299</small></label>
+              <img src="/img/food-paneer.jpg" alt=""><b>Paneer tikka bowl</b><small>Included</small></label>
             <label class="pick meal"><input type="radio" name="meal" value="satay">
-              <img src="/img/food-satay.jpg" alt=""><b>Chicken satay and rice</b><small>+₹349</small></label>
+              <img src="/img/food-satay.jpg" alt=""><b>Chicken satay and rice</b><small>Included</small></label>
             <label class="pick meal"><input type="radio" name="meal" value="fruit">
-              <img src="/img/food-fruit.jpg" alt=""><b>Tropical fruit box</b><small>+₹199</small></label>
+              <img src="/img/food-fruit.jpg" alt=""><b>Tropical fruit box</b><small>Included</small></label>
         </fieldset>
         <fieldset class="picks views"><legend>Your first view in Bali</legend>
             <label class="pick view"><input type="radio" name="view" value="ocean" checked>
@@ -39,8 +39,8 @@
               <img src="/img/temple.jpg" alt=""><b>Temple at sunset</b></label>
         </fieldset>
         <div class="dock">
-          <p><strong data-fill="total">₹17,398</strong><span>Total so far</span></p>
-          <button class="button" type="submit">Continue to payment</button>
+          <p><strong data-fill="seat">12A</strong><span>Your seat</span></p>
+          <button class="button" type="submit">Get my boarding pass</button>
         </div>
       </form>
     </main>

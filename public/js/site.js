@@ -1,7 +1,10 @@
 // Carries the visitor's choices from one booking page to the next.
 // Every page also works without this script, using the default choices.
 
-import { FLIGHTS, MEALS, VIEWS, bookingQuery, readBooking, rupees, seatInfo, totalPrice } from "./booking.js";
+import {
+  DEMO_TRAVELLER, FLIGHTS, MEALS, VIEWS, bookingQuery, readBooking, readTraveller, rupees,
+  saveTraveller, seatInfo,
+} from "./booking.js";
 
 const PAYMENT_PAUSE_MS = 1600;
 const CONFETTI_PIECES = 90;
@@ -13,15 +16,15 @@ function details() {
   const flight = FLIGHTS[booking.flight];
   const seat = seatInfo(booking.seat);
   return {
+    ...readTraveller(),
     flight: `${flight.name}, ${flight.time}`,
-    fare: rupees(flight.price),
+    number: flight.number,
+    boards: flight.boards,
+    total: rupees(flight.price),
     seat: booking.seat,
-    seatNote: `${seat.description}. ${seat.label}${seat.price ? ` +${rupees(seat.price)}` : ""}`,
-    seatPrice: rupees(seat.price),
+    seatNote: `${seat.description}. ${seat.label}`,
     meal: MEALS[booking.meal].name,
-    mealPrice: rupees(MEALS[booking.meal].price),
     view: VIEWS[booking.view].name,
-    total: rupees(totalPrice(booking)),
   };
 }
 
@@ -63,12 +66,7 @@ if (cabin) {
     let lines = ["Taken", "Someone got here first"];
     if (input) {
       const info = seatInfo(input.value);
-      lines = [
-        `Seat ${input.value}`,
-        info.description,
-        info.price ? `${info.label}: +${rupees(info.price)}` : "Standard seat: no extra charge",
-        `Fare with this seat: ${rupees(totalPrice({ ...booking, seat: input.value }))}`,
-      ];
+      lines = [`Seat ${input.value}`, info.description, info.label, "Included in your fare"];
     }
     tip.replaceChildren(...lines.map((text, i) => {
       const line = document.createElement(i ? "span" : "b");
@@ -113,6 +111,20 @@ if (track) {
   }, SLIDE_MS);
 }
 
+// The details form. Typing is optional: Continue always works.
+const form = document.querySelector("#traveller");
+if (form) {
+  const inputs = Object.keys(DEMO_TRAVELLER).map((key) => document.querySelector(`#${key}`));
+  document.querySelector("#demo").addEventListener("click", () => {
+    for (const input of inputs) input.value = DEMO_TRAVELLER[input.id];
+  });
+  form.addEventListener("submit", () => {
+    saveTraveller(Object.fromEntries(inputs.map((input) => [input.id, input.value])));
+  });
+}
+
+document.querySelector("#save")?.addEventListener("click", () => window.print());
+
 // A short "processing" moment before the confirmation page.
 const pay = document.querySelector("#pay");
 pay?.addEventListener("click", (event) => {
@@ -120,7 +132,7 @@ pay?.addEventListener("click", (event) => {
   if (pay.getAttribute("aria-disabled") === "true") return;
   const label = pay.innerHTML;
   pay.setAttribute("aria-disabled", "true");
-  pay.textContent = "Confirming your seat…";
+  pay.textContent = "Confirming your flight…";
   setTimeout(() => {
     location.assign(pay.href);
     // Restore the button for anyone who comes back with the Back button.

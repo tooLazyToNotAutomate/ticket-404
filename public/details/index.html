@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your details | Paperwing Air</title>
+    <meta name="description" content="Fly from Delhi to Bali with Paperwing Air, a fictional airline built for a 404 hackathon.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/site.css">
+    <script type="module" src="/js/site.js"></script>
+  </head>
+  <body class="fit">
+    <header class="top">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b57d0"/><path d="M5 17 27 7l-8 19-4-7z" fill="#fff"/></svg><span>Paperwing Air</span></a>
+      <nav aria-label="Main"><a href="/">Flights</a><a href="/trips/" data-carry="/trips/">My Trips</a><a href="/help/">Help</a></nav>
+    </header>
+    <ol class="steps" aria-label="Progress"><li class="done">Flight</li><li aria-current="step">Details</li><li>Pay</li><li>Ticket</li></ol>
+    <main>
+      <form class="stage details" id="traveller" action="/pay/" method="get" novalidate>
+        <input type="hidden" name="flight" value="morning">
+        <div class="headline"><h1>Who's flying to Bali?</h1><p><span data-fill="flight">Morning, 07:10</span></p></div>
+        <div class="card">
+          <div class="fields">
+            <label for="first"><span>First name</span><input id="first" type="text" autocomplete="given-name" maxlength="40"></label>
+            <label for="last"><span>Last name</span><input id="last" type="text" autocomplete="family-name" maxlength="40"></label>
+            <label for="city"><span>City</span><input id="city" type="text" autocomplete="address-level2" maxlength="40"></label>
+            <label for="email"><span>Email <small>optional</small></span><input id="email" type="email" autocomplete="email" maxlength="40"></label>
+            <label for="phone"><span>Phone <small>optional</small></span><input id="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+          </div>
+          <p class="private">Your details stay on this device. Leave them empty if you like.</p>
+        </div>
+        <div class="dock">
+          <button class="button ghost" type="button" id="demo">Autofill demo details</button>
+          <button class="button" type="submit">Continue to payment</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your boarding pass | Paperwing Air</title>
+    <meta name="description" content="Fly from Delhi to Bali with Paperwing Air, a fictional airline built for a 404 hackathon.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/site.css">
+    <script type="module" src="/js/site.js"></script>
+  </head>
+  <body class="fit">
+    <header class="top">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b57d0"/><path d="M5 17 27 7l-8 19-4-7z" fill="#fff"/></svg><span>Paperwing Air</span></a>
+      <nav aria-label="Main"><a href="/">Flights</a><a href="/trips/" data-carry="/trips/">My Trips</a><a href="/help/">Help</a></nav>
+    </header>
+    <ol class="steps" aria-label="Progress"><li class="done">Seat</li><li class="done">Meal and view</li><li aria-current="step">Boarding pass</li></ol>
+    <main>
+      <div class="stage final">
+        <div class="headline"><h1>You're checked in. See you in Bali!</h1></div>
+        <article class="boarding">
+          <p class="boarding-head">Boarding pass · Paperwing Air</p>
+          <p class="route"><b>DEL</b><span aria-hidden="true">✈</span><b>DPS</b></p>
+          <dl><div><dt>Passenger</dt><dd data-fill="name">…</dd></div><div><dt>Flight</dt><dd data-fill="number">…</dd></div><div><dt>Boarding</dt><dd data-fill="boards">…</dd></div><div><dt>Seat</dt><dd data-fill="seat">…</dd></div><div><dt>Meal</dt><dd data-fill="meal">…</dd></div><div><dt>First view</dt><dd data-fill="view">…</dd></div><div><dt>Gate</dt><dd>B4</dd></div><div><dt>From city</dt><dd data-fill="city">Delhi</dd></div><div><dt>Booking</dt><dd>BALI-7Q4</dd></div></dl>
+          <div class="bars" aria-hidden="true"></div>
+        </article>
+        <div class="dock">
+          <a class="button ghost" href="/">Home</a>
+          <button class="button" type="button" id="save">Save my boarding pass</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

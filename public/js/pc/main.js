@@ -5,8 +5,8 @@ import { findGuess, showAddress } from "../address.js";
 import { bookingQuery, isTicketDownload, readBooking } from "../booking.js";
 import { button, el } from "./dom.js";
 import {
-  isBlocked, play, setHeartbeat, setMusic, setSound, startComputer, startHum, stopClips,
-  stopComputer, stopHeartbeat, stopHum,
+  isBlocked, play, setHeartbeat, setMusic, setSound, startComputer, startHum, stopBackground,
+  stopEffect, stopHum,
 } from "./sound.js";
 import { ESTIMATES, GATE_ALERTS, LINES, PRINTER_CLUE, SPAM, THOUGHTS, buildSteps } from "./story.js";
 import { buildEnding } from "./ticket.js";
@@ -20,9 +20,9 @@ const PAYS_PER_LOOP = 3;
 const MAX_POPUPS = 14;
 const MAX_DODGES = 4;
 const HINT_AFTER = 14;
-const VOICE_DELAY_MS = 800;
+const CHIME_MS = 240;
 const ALERT_MS = 3200;
-const MESSAGE_MS = 4500;
+const MESSAGE_MS = 5500;
 const BLOCK_CHECK_MS = 800;
 const SPEAKERS = { friend: "Friend", airport: "Airport", mum: "Mum", system: "Computer" };
 
@@ -44,6 +44,7 @@ const steps = buildSteps(context);
 let state;
 let view;
 let soundOn = false;
+let blockCheck;
 const timers = {};
 
 function freshState() {
@@ -119,7 +120,9 @@ function drawWindow() {
   // From the peak onwards, and on every later lap, the red button is always there.
   if (step.id === "peak" || state.loops > 0) choices.append(payButton());
   if (step.id === "opening" && !soundOn) {
-    choices.append(button("🔊 Turn sound on", toggleSound, "key main"));
+    const enableSound = button("🔊 Turn sound on", toggleSound, "key main");
+    enableSound.dataset.soundToggle = "";
+    choices.append(enableSound);
   }
 
   view.dialog.replaceChildren(el("div", { className: "titlebar" }, title), body, choices);
@@ -177,22 +180,21 @@ function flash(node, ms, ...content) {
   timers[node.className] = setTimeout(() => (node.hidden = true), ms);
 }
 
-/** Someone shouts: the caption appears at once and the recording follows. */
-function shout(id) {
+/** Shows the caption and plays the screen's effect and line. */
+function shout(id, effect) {
   const who = id.replace(/\d+$/, "");
   state.line = `${SPEAKERS[who]}: ${LINES[id]}`;
   view.message.dataset.who = who;
   flash(view.message, MESSAGE_MS, el("b", { text: `${SPEAKERS[who]}: ` }), LINES[id]);
   if (!soundOn) return;
-  if (who === "airport") play("chime");
-  speak(id, who === "airport" ? VOICE_DELAY_MS + 600 : VOICE_DELAY_MS);
+  play(who === "airport" ? "chime" : effect);
+  speak(id, who === "airport" ? CHIME_MS : 0);
 }
 
 function gateAlert() {
   const text = GATE_ALERTS[state.panic % GATE_ALERTS.length];
   const minutes = Math.max(1, GATE_MINUTES - state.panic);
   flash(view.alert, ALERT_MS, el("strong", { text: `⚠ ${text}` }), ` ${minutes} MIN`);
-  play("alarm");
 }
 
 /** Error boxes that pile up behind the window. They can't be clicked and block nothing. */
@@ -213,18 +215,16 @@ function spam(count) {
 }
 
 /** The sound of the current problem, followed by whoever is shouting about it. */
-function playStep() {
+function playStep(effect) {
   const step = steps[state.step];
-  play(step.sound);
-  shout(step.voices[state.loops % step.voices.length]);
+  shout(step.voices[state.loops % step.voices.length], effect ?? step.sound);
 }
 
-function silence() {
+function press() {
   stopVoice();
-  stopHeartbeat();
-  stopHum();
-  stopComputer();
-  stopClips();
+  stopEffect();
+  view.message.hidden = true;
+  play("tink");
 }
 
 function hideToasts() {
@@ -233,13 +233,13 @@ function hideToasts() {
 }
 
 /** Moves to a problem, with its sound, announcement and focus. */
-function goTo(index, reply = "") {
+function goTo(index, reply = "", effect) {
   state.step = index;
   state.presses = 0;
   state.reply = reply;
   const title = drawWindow();
   drawSurroundings();
-  playStep();
+  playStep(effect);
   say(`${reply} ${steps[index].title}. ${steps[index].text} ${state.line}`.trim());
   title.focus({ preventScroll: true });
 }
@@ -250,29 +250,32 @@ function panic() {
   state.theory = state.thought;
   state.thought = THOUGHTS[state.panic % THOUGHTS.length];
   state.zoom = Math.min(MAX_ZOOM, state.zoom + 1);
-  stopHum();
-  setHeartbeat(state.panic);
-  setMusic("panic");
-  startComputer();
   if (state.panic > 1) {
     gateAlert();
     spam(Math.min(4, 1 + state.loops + Math.floor(state.panic / 5)));
   }
 }
 
+function startPanicAudio() {
+  stopHum();
+  setHeartbeat(state.panic);
+  setMusic("panic");
+  startComputer();
+}
+
 function choose(choice) {
   const step = steps[state.step];
   panic();
-  play(choice.sound ?? "click");
 
   if (step.id === "download" && state.presses < ESTIMATES.length - 1) {
-    return stay(choice.label, ESTIMATES[state.presses + 1]);
-  }
-  if (choice.label === "Move it" && state.presses < MOVES_TO_UNFREEZE - 1) {
+    stay(choice.label, ESTIMATES[state.presses + 1]);
+  } else if (choice.label === "Move it" && state.presses < MOVES_TO_UNFREEZE - 1) {
     spam(3);
-    return stay(choice.label, "More windows appear.");
+    stay(choice.label, "More windows appear.");
+  } else {
+    goTo(state.step + 1, choice.reply ?? "", choice.sound);
   }
-  return goTo(state.step + 1, choice.reply ?? "");
+  startPanicAudio();
 }
 
 /** Redraws the same problem and keeps focus on the button that was pressed. */
@@ -281,6 +284,7 @@ function stay(label, message) {
   state.reply = "";
   drawWindow();
   drawSurroundings();
+  play(steps[state.step].sound);
   say(message);
   focusChoice(label);
 }
@@ -294,26 +298,27 @@ function focusChoice(label) {
 function payAgain() {
   panic();
   state.payAgain += 1;
-  play("error");
   const atPeak = steps[state.step].id === "peak";
   if (atPeak && state.payAgain % PAYS_PER_LOOP === 0) {
     state.loops += 1;
-    return goTo(1, "Payment failed successfully. Starting again.");
+    goTo(1, "Payment failed successfully. Starting again.");
+  } else {
+    state.reply = "";
+    drawWindow();
+    drawSurroundings();
+    const { voices } = steps[state.step];
+    shout(voices[state.payAgain % voices.length], "error");
+    say("Nothing was paid. Check My Trips before paying again.");
+    focusChoice("PAY AGAIN");
   }
-  state.reply = "";
-  drawWindow();
-  drawSurroundings();
-  shout(steps[state.step].voices[state.payAgain % steps[state.step].voices.length]);
-  say("Nothing was paid. Check My Trips before paying again.");
-  focusChoice("PAY AGAIN");
+  startPanicAudio();
 }
 
 function zoomOut() {
   state.zoom = Math.max(0, state.zoom - 1);
-  play("click");
   drawSurroundings();
   if (state.zoom === 0) {
-    silence();
+    stopBackground();
     hideToasts();
     view.popups.replaceChildren();
     startHum();
@@ -327,9 +332,8 @@ function zoomOut() {
 
 function pickUp() {
   state.done = true;
-  silence();
+  stopBackground();
   play("printer");
-  play("success");
   setMusic("win");
   const { section, heading } = buildEnding({ ...context, ...state, onRestart: restart });
   stage.replaceChildren(section);
@@ -343,13 +347,12 @@ function begin() {
   buildScene();
   drawWindow();
   drawSurroundings();
-  shout(steps[0].voices[0]);
+  playStep();
 }
 
 function restart() {
-  silence();
+  stopBackground();
   begin();
-  play(steps[0].sound);
   view.dialog.querySelector("h2").focus();
 }
 
@@ -364,30 +367,33 @@ function toggleSound() {
   soundToggle.setAttribute("aria-pressed", String(soundOn));
   soundToggle.textContent = soundOn ? "🔊 On" : "🔇 Off";
   setSound(soundOn);
+  clearTimeout(blockCheck);
+  if (soundOn) press();
+  else stopVoice();
   const onOpening = !state.done && state.step === 0;
   if (onOpening) drawWindow(); // Adds or removes the "Turn sound on" button.
-  if (!soundOn) return silence();
-  setTimeout(warnIfBlocked, BLOCK_CHECK_MS);
+  if (!soundOn) return;
+  blockCheck = setTimeout(warnIfBlocked, BLOCK_CHECK_MS);
 
   if (state.done) return setMusic("win");
   if (state.zoom === 0) return startHum();
 
   playStep();
-  setHeartbeat(state.panic);
-  setMusic("panic");
-  startComputer();
+  startPanicAudio();
   if (onOpening) view.dialog.querySelector(".choices button").focus({ preventScroll: true });
 }
 
-// Every button and link makes a small "tink" when sound is on.
+// Start feedback before the button handler draws and plays the next screen.
 document.addEventListener("click", (event) => {
-  if (event.target.closest("button, a")) play("tink");
-});
+  const control = event.target.closest("button, a");
+  if (control && !control.matches("#sound, [data-sound-toggle]")) press();
+}, true);
 
 // The real F1 key works on the "Keyboard not found" screen only.
 document.addEventListener("keydown", (event) => {
   if (event.key !== "F1" || state.done || steps[state.step].id !== "keyboard") return;
   event.preventDefault();
+  press();
   choose(steps[state.step].choices[0]);
 });
 

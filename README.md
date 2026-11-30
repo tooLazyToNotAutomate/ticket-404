@@ -4,7 +4,7 @@
 **A broken link to try:** https://ticket-404.vercel.app/this-does-not-exist
 **Made for:** the haX.baby 404 Hackathon · World: **Old computer, "Insert Disk 404"**
 
-You find a flight to Bali. You pick your seat, your meal and your first view. You pay. A green tick says *"Bali, here you come!"*
+You find a flight to Bali. You add your details (or tap autofill). You pay. A green tick says *"Bali, here you come!"*
 Then you press **Download ticket**.
 
 **404.**
@@ -42,9 +42,10 @@ Meanwhile your friend is calling, gate warnings jump onto the screen, error boxe
 
 ## What is behind the 404
 
-Something you actually need. The printer holds your real boarding pass: flight, boarding time, gate,
-seat, meal and price. You can save or print it, open a short get-ready-to-fly checklist, and read an
-**Overthinking Report** of what you did.
+Something you actually need. The printer holds your real boarding pass: passenger, flight, boarding
+time and gate. Finding it opens **check-in**, where you choose your seat on the plane, your meal and
+your first view of Bali, then save the final boarding pass. An **Overthinking Report** shows what you
+did along the way.
 
 ## Never stranded
 
@@ -61,8 +62,9 @@ seat, meal and price. You can save or print it, open a short get-ready-to-fly ch
 - Everything works with a keyboard or by tapping. Nothing has to be dragged, and no timer can make
   you lose.
 - Reduced-motion settings are respected, and the layout is made for phones and laptops.
-- Paperwing Air is fictional. The site asks for no name, card or other personal details, and has no
-  trackers.
+- Paperwing Air is fictional. Typing details is optional. Your name and city stay in your browser tab
+  only, email and phone are never kept, nothing is sent anywhere, and nothing appears in the address.
+  There are no card fields and no trackers.
 
 ## How we built it
 
@@ -109,6 +111,7 @@ We used AI openly.
 | Tool | What it did |
 |---|---|
 | Claude Code (Claude Sonnet and Claude Opus) | Explained the rules, suggested and ranked ideas, wrote the story script, code, tests and this README from our direction, and tested the site |
+| OpenAI Codex (gpt-6.2-sol) | Fixed the audio timing so sounds follow each button press |
 | ElevenLabs | Generated the spoken lines (text to speech), recorded-style sound effects and the two music loops from our written lines and descriptions |
 | Gemini | Built rough prototypes of other ideas during the sprint. None of that code is in this project |
 

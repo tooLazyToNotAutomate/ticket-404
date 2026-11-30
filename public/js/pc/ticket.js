@@ -1,6 +1,6 @@
 // The ending: the ticket that was in the printer all along, ready to save and use.
 
-import { BOOKING_CODE, FLIGHTS, MEALS, VIEWS, bookingQuery, rupees, totalPrice } from "../booking.js";
+import { BOOKING_CODE, FLIGHTS, bookingQuery, readTraveller, rupees } from "../booking.js";
 import { button, el } from "./dom.js";
 
 function fact(label, value) {
@@ -34,15 +34,14 @@ function printedPage({ booked, booking, typed, guess }) {
   if (booked) {
     const flight = FLIGHTS[booking.flight];
     return boardingPass("Boarding pass · Paperwing Air", ["DEL", "Delhi"], ["DPS", "Bali"], [
+      ["Passenger", readTraveller().name],
       ["Flight", flight.number],
       ["Boarding", flight.boards],
       ["Gate", "B4"],
-      ["Seat", booking.seat],
       ["Departs", flight.time],
+      ["Seat", "Check in to choose"],
       ["Booking", BOOKING_CODE],
-      ["Meal", MEALS[booking.meal].name],
-      ["First view", VIEWS[booking.view].name],
-      ["Paid", rupees(totalPrice(booking))],
+      ["Paid", rupees(flight.price)],
     ]);
   }
   return boardingPass(
@@ -75,17 +74,17 @@ function nextSteps() {
     "p",
     { className: "relief" },
     el("b", { text: "Breathe. You still have three hours: " }),
-    "your phone was on the wrong time zone. Save this pass, carry your passport and head to Gate B4.",
+    "your phone was on the wrong time zone. Check in now to pick your seat and meal.",
   );
 }
 
 function exits({ booked, booking, guess, onRestart }) {
   const nav = el("nav", { className: "exits", "aria-label": "Where to go next" });
   if (booked) {
-    const trip = `/trips/${bookingQuery(booking)}&ticket=found`;
+    const checkIn = `/seat/${bookingQuery(booking)}`;
     nav.append(
-      button("⬇ Save my ticket", () => window.print(), "key main"),
-      el("a", { className: "key", href: trip, text: "Get ready to fly" }),
+      el("a", { className: "key main", href: checkIn, text: "Check in: choose seat" }),
+      button("⬇ Save my ticket", () => window.print()),
     );
   } else if (guess) {
     nav.append(el("a", { className: "key main", href: guess.href, text: `Go to ${guess.label}` }));

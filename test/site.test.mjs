@@ -3,7 +3,7 @@ import { after, before, test } from "node:test";
 
 import { findGuess, showAddress } from "../public/js/address.js";
 import {
-  SEATS, bookingQuery, isTicketDownload, readBooking, totalPrice,
+  SEATS, bookingQuery, isTicketDownload, readBooking, readTraveller,
 } from "../public/js/booking.js";
 import { RECORDED } from "../public/js/pc/recorded.js";
 import { LINES } from "../public/js/pc/story.js";
@@ -24,7 +24,7 @@ async function status(path) {
 
 test("real pages and files return 200", async () => {
   const paths = [
-    "/", "/seat/?flight=night", "/extras/", "/pay/", "/js/pc/recorded.js", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg",
+    "/", "/seat/?flight=night", "/extras/", "/details/", "/boarding-pass/", "/pay/", "/js/pc/recorded.js", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg",
     "/img/food-nasi.jpg", "/img/food-paneer.jpg", "/img/food-satay.jpg", "/img/food-fruit.jpg",
     "/img/hd-beach.jpg", "/img/hd-temple.jpg", "/img/hd-lake.jpg", "/img/hd-uluwatu.jpg", "/img/hd-batur.jpg", "/img/hd-sunset.jpg", 
     "/img/beach.jpg", "/img/temple.jpg", "/img/rice.jpg", "/img/dance.jpg", "/img/lake.jpg",
@@ -61,8 +61,11 @@ test("only known flights and seats are accepted", () => {
   });
 });
 
-test("the fare adds extra space and the meal", () => {
-  assert.equal(totalPrice({ flight: "night", seat: "12A", meal: "satay" }), 14999 + 899 + 349);
+test("personal details never travel in the address", async () => {
+  const html = await (await fetch(`${base}/details/`)).text();
+  const named = [...html.matchAll(/<input[^>]*\sname="(\w+)"/g)].map((match) => match[1]);
+  assert.deepEqual(named, ["flight"]);
+  assert.deepEqual(readTraveller(), { name: "Demo Traveller", city: "Delhi" });
 });
 
 test("only the download address counts as a booked visitor", () => {

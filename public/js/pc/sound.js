@@ -3,9 +3,12 @@
 
 import { RECORDED } from "./recorded.js";
 
-const MUSIC_VOLUME = 0.18;
-const EFFECT_VOLUME = 0.55; // Leaves room for the voices.
-const clips = new Set();
+const MUSIC_VOLUME = 0.08;
+const EFFECT_VOLUME = 0.32;
+const recordings = new Map();
+const effects = new Set();
+const ambience = new Set();
+let effect = null;
 let music = null;
 
 const VOLUME = 2.5;
@@ -26,18 +29,32 @@ function envelope(node, start, length, volume) {
   node.connect(gain).connect(output);
 }
 
-function tone({ from, to = from, at = 0, length = 0.15, type = "square", volume = 0.06 }) {
+function track(source, group) {
+  group.add(source);
+  source.onended = () => group.delete(source);
+}
+
+function stopSources(group) {
+  for (const source of group) {
+    source.stop();
+    source.disconnect();
+  }
+  group.clear();
+}
+
+function tone({ from, to = from, at = 0, length = 0.15, type = "square", volume = 0.06, group = effects }) {
   const start = audio.currentTime + at;
   const oscillator = audio.createOscillator();
   oscillator.type = type;
   oscillator.frequency.setValueAtTime(from, start);
   oscillator.frequency.exponentialRampToValueAtTime(to, start + length);
   envelope(oscillator, start, length, volume);
+  track(oscillator, group);
   oscillator.start(start);
   oscillator.stop(start + length);
 }
 
-function noise({ at = 0, length = 0.06, frequency = 1200, volume = 0.15 }) {
+function noise({ at = 0, length = 0.06, frequency = 1200, volume = 0.15, group = effects }) {
   const start = audio.currentTime + at;
   const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * length), audio.sampleRate);
   const data = buffer.getChannelData(0);
@@ -50,6 +67,7 @@ function noise({ at = 0, length = 0.06, frequency = 1200, volume = 0.15 }) {
   filter.frequency.value = frequency;
   source.connect(filter);
   envelope(filter, start, length, volume);
+  track(source, group);
   source.start(start);
 }
 
@@ -74,7 +92,7 @@ const SOUNDS = {
     tone({ from: 988, to: 740, at: i * 0.18, length: 0.14, volume: 0.07 })),
   // The two-note chime before an airport announcement.
   chime: () => [659, 523].forEach((from, i) =>
-    tone({ from, at: i * 0.35, length: 0.7, type: "sine", volume: 0.14 })),
+    tone({ from, at: i * 0.1, length: 0.12, type: "sine", volume: 0.1 })),
   error: () => {
     [311, 370, 440].forEach((from) => tone({ from, length: 0.35, volume: 0.045 }));
     tone({ from: 150, to: 70, at: 0.12, length: 0.35, type: "sawtooth" });
@@ -109,37 +127,46 @@ const SOUNDS = {
     tone({ from, at: 1.2 + i * 0.1, length: 0.5, type: "triangle", volume: 0.1 })),
 };
 
-function clip(id) {
-  const audioClip = new Audio(`/audio/${id}.mp3`);
-  audioClip.play().catch((error) => console.warn(`Could not play ${id}`, error));
+export function playRecording(id, { volume = 1, loop = false } = {}) {
+  const audioClip = recordings.get(id);
+  if (!enabled || !audioClip) return null;
+  audioClip.currentTime = 0;
+  Object.assign(audioClip, { volume, loop });
+  audioClip.play().catch((error) => {
+    if (error.name !== "AbortError") console.warn(`Could not play ${id}`, error);
+  });
   return audioClip;
 }
 
 export function play(name) {
   if (!enabled) return;
-  if (!RECORDED.includes(`sfx-${name}`)) return SOUNDS[name]();
-  const effect = clip(`sfx-${name}`);
-  effect.volume = EFFECT_VOLUME;
-  clips.add(effect);
-  effect.addEventListener("ended", () => clips.delete(effect));
+  if (name === "chime") return SOUNDS.chime();
+  const recording = playRecording(`sfx-${name}`, { volume: EFFECT_VOLUME });
+  if (recording) effect = recording;
+  else SOUNDS[name]();
+}
+
+export function stopEffect() {
+  effect?.pause();
+  effect = null;
+  stopSources(effects);
 }
 
 /** Loops one music track ("panic" or "win"), if it has been recorded. */
 export function setMusic(name) {
   const id = `music-${name}`;
-  if (!enabled || !RECORDED.includes(id) || music?.dataset.id === id) return;
+  if (music && !music.paused && music === recordings.get(id)) return;
   music?.pause();
-  music = clip(id);
-  Object.assign(music, { loop: true, volume: MUSIC_VOLUME });
-  music.dataset.id = id;
+  music = playRecording(id, { loop: true, volume: MUSIC_VOLUME });
 }
 
-/** Stops the music and any recorded effect that is still playing. */
-export function stopClips() {
+export function stopBackground() {
   music?.pause();
   music = null;
-  for (const effect of clips) effect.pause();
-  clips.clear();
+  stopHeartbeat();
+  stopHum();
+  stopComputer();
+  stopSources(ambience);
 }
 
 /** Hard drive chatter, with the odd beep. */
@@ -148,12 +175,13 @@ function chatter() {
     at: i * 0.07 + Math.random() * 0.04,
     length: 0.03,
     frequency: 700 + Math.random() * 2400,
-    volume: 0.09,
+    volume: 0.02,
+    group: ambience,
   }));
-  if (Math.random() < 0.2) tone({ from: 1046, at: 0.8, length: 0.12, volume: 0.025 });
+  if (Math.random() < 0.2) tone({ from: 1046, at: 0.8, length: 0.12, volume: 0.006, group: ambience });
 }
 
-export function stopComputer() {
+function stopComputer() {
   if (!computer) return;
   clearInterval(computer.timer);
   for (const source of computer.sources) source.stop();
@@ -171,7 +199,7 @@ export function startComputer() {
   const muffle = audio.createBiquadFilter();
   muffle.frequency.value = 320; // A low-pass filter: only the rumble remains.
   const fanVolume = audio.createGain();
-  fanVolume.gain.value = 0.07;
+  fanVolume.gain.value = 0.025;
   fan.connect(muffle).connect(fanVolume).connect(output);
   const whine = audio.createOscillator();
   whine.frequency.value = 5200;
@@ -184,11 +212,11 @@ export function startComputer() {
 }
 
 function beat() {
-  tone({ from: 70, to: 40, length: 0.14, type: "sine", volume: 0.35 });
-  tone({ from: 62, to: 38, at: 0.2, length: 0.12, type: "sine", volume: 0.22 });
+  tone({ from: 70, to: 40, length: 0.14, type: "sine", volume: 0.07, group: ambience });
+  tone({ from: 62, to: 38, at: 0.2, length: 0.12, type: "sine", volume: 0.04, group: ambience });
 }
 
-export function stopHeartbeat() {
+function stopHeartbeat() {
   clearInterval(heartbeat);
   heartbeat = null;
 }
@@ -230,12 +258,18 @@ export function setSound(on) {
       const limiter = audio.createDynamicsCompressor(); // Stops loud sounds from distorting.
       output.connect(limiter).connect(audio.destination);
     }
-    audio.resume();
+    audio.resume().catch(() => {}); // The sound button checks whether the context started.
+    if (!recordings.size) {
+      for (const id of RECORDED) {
+        const recording = new Audio();
+        recording.preload = "auto";
+        recording.src = `/audio/${id}.mp3`;
+        recordings.set(id, recording);
+      }
+    }
   } else {
-    stopHum();
-    stopHeartbeat();
-    stopComputer();
-    stopClips();
+    stopEffect();
+    stopBackground();
     audio?.suspend();
   }
 }
