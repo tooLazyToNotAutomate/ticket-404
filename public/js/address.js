@@ -9,6 +9,10 @@ export const PAGES = [
   { href: "/booked/", label: "Booking confirmation", word: "booked" },
   { href: "/trips/", label: "My Trips", word: "trips" },
   { href: "/help/", label: "Help", word: "help" },
+  { href: "/details/", label: "Your details", word: "details" },
+  { href: "/extras/", label: "Meal and view", word: "extras" },
+  { href: "/boarding-pass/", label: "Boarding pass", word: "boardingpass" },
+  { href: "/trips/", label: "My Trips", word: "tickets" },
 ];
 
 function decode(text) {

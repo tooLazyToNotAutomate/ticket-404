@@ -106,3 +106,25 @@ export function readTraveller() {
     : `${DEMO_TRAVELLER.first} ${DEMO_TRAVELLER.last}`;
   return { name, city: pick("city") };
 }
+
+// How far this tab's trip has got: "pending" (paid), "found" (ticket recovered) or "checked".
+const TRIP_KEY = "trip";
+
+export function saveTrip(stage, booking) {
+  try {
+    sessionStorage.setItem(TRIP_KEY, JSON.stringify({ stage, query: bookingQuery(booking) }));
+  } catch (error) {
+    console.warn("This browser will not keep the trip between pages", error);
+  }
+}
+
+/** The saved stage and booking, or null when this tab has not booked anything. */
+export function readTrip() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(TRIP_KEY));
+    if (!["pending", "found", "checked"].includes(saved?.stage)) return null;
+    return { stage: saved.stage, booking: readBooking(saved.query) };
+  } catch {
+    return null;
+  }
+}

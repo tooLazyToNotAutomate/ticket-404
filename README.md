@@ -4,7 +4,7 @@ A 404 page you hit at the worst possible moment: you have just paid for a flight
 ticket is missing. An old computer takes over, and the more you panic, the less you can see.
 
 **[Open the live site](https://ticket-404.vercel.app)** ·
-**[Go straight to a broken link](https://ticket-404.vercel.app/this-does-not-exist)**
+**[Go straight to the missing ticket](https://ticket-404.vercel.app/tickets/download/BALI-7Q4)**
 
 Made for the haX.baby 404 Hackathon. World: **Old computer, "Insert Disk 404"**.
 

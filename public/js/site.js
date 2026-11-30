@@ -3,7 +3,7 @@
 
 import {
   DEMO_TRAVELLER, FLIGHTS, MEALS, VIEWS, bookingQuery, readBooking, readTraveller, rupees,
-  saveTraveller, seatInfo,
+  saveTraveller, saveTrip, seatInfo, readTrip,
 } from "./booking.js";
 
 const PAYMENT_PAUSE_MS = 1600;
@@ -11,6 +11,11 @@ const CONFETTI_PIECES = 90;
 const SLIDE_MS = 3200;
 
 const booking = readBooking(location.search);
+
+// My Trips shows the trip saved in this tab, whatever the address says.
+const onTrips = document.querySelector("[data-state]") !== null;
+const trip = onTrips ? readTrip() : null;
+if (trip) Object.assign(booking, trip.booking);
 
 function details() {
   const flight = FLIGHTS[booking.flight];
@@ -155,7 +160,13 @@ if (confetti && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }
 }
 
-// My Trips changes once the ticket has been recovered.
-if (new URLSearchParams(location.search).get("ticket") === "found") {
-  for (const node of document.querySelectorAll("[data-state]")) node.hidden = node.dataset.state !== "found";
+if (onTrips) {
+  const stage = trip?.stage ?? "none";
+  for (const node of document.querySelectorAll("[data-state]")) {
+    node.hidden = !node.dataset.state.split(" ").includes(stage);
+  }
 }
+
+// Remember how far the trip has got.
+if (confetti) saveTrip("pending", booking);
+if (document.querySelector("#save")) saveTrip("checked", booking);

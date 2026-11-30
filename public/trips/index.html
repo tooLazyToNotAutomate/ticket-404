@@ -7,7 +7,7 @@
     <meta name="description" content="Fly from Delhi to Bali with Paperwing Air, a fictional airline built for a 404 hackathon.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/site.css">
-    <script type="module" src="/js/site.js"></script>
+    <script type="module" blocking="render" src="/js/site.js"></script>
   </head>
   <body>
     <header class="top">
@@ -17,18 +17,25 @@
     <main>
       <div class="wrap narrow">
         <h1>My Trips</h1>
-        <article class="card trip">
+        <div class="card" data-state="none" hidden>
+          <p><b>No trip yet.</b> Book a flight and it will appear here.</p>
+          <p><a class="button" href="/">Browse flights</a></p>
+        </div>
+        <article class="card trip" data-state="pending found checked">
           <img src="/img/lake.jpg" data-view alt="Your first view in Bali">
           <p data-state="pending"><span class="status">Paid. Ticket waiting at printer.</span></p>
-          <p data-state="found" hidden><span class="status good">Ticket recovered. You're ready to fly.</span></p>
+          <p data-state="found" hidden><span class="status good">Ticket recovered. Time to check in.</span></p>
+          <p data-state="checked" hidden><span class="status good">Checked in. You're ready to fly.</span></p>
           <dl>
             <div><dt>Booking</dt><dd>BALI-7Q4</dd></div>
             <div><dt>Passenger</dt><dd data-fill="name">Demo Traveller</dd></div>
             <div><dt>Flight</dt><dd data-fill="flight">Morning, 07:10</dd></div>
             <div><dt>Paid</dt><dd data-fill="total">₹16,499</dd></div>
           </dl>
+          <p data-state="pending"><a class="button" href="/tickets/download/BALI-7Q4" data-carry="/tickets/download/BALI-7Q4">Recover your ticket</a></p>
           <p data-state="found" hidden><a class="button" href="/seat/" data-carry="/seat/">Check in: choose seat</a></p>
-          <div data-state="found" hidden>
+          <p data-state="checked" hidden><a class="button" href="/boarding-pass/" data-carry="/boarding-pass/">View boarding pass</a></p>
+          <div data-state="found checked" hidden>
             <h2>Before you fly</h2>
             <ul class="checklist">
               <li>Save or print your boarding pass.</li>

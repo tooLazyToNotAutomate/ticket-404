@@ -84,7 +84,7 @@ function exits({ booked, booking, guess, onRestart }) {
     const checkIn = `/seat/${bookingQuery(booking)}`;
     nav.append(
       el("a", { className: "key main", href: checkIn, text: "Check in: choose seat" }),
-      button("⬇ Save my ticket", () => window.print()),
+      button("Print / save PDF", () => window.print()),
     );
   } else if (guess) {
     nav.append(el("a", { className: "key main", href: guess.href, text: `Go to ${guess.label}` }));

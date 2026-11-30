@@ -1148,3 +1148,22 @@ dd {
     margin: 0.4rem 0;
   }
 }
+
+/* Long addresses wrap inside the window. */
+.window-body {
+  overflow-wrap: anywhere;
+}
+
+/* A dark focus ring on the grey windows and the white paper. */
+.window :focus-visible,
+.pass :focus-visible {
+  outline-color: #0a1450;
+}
+
+/* On phones the messages sit low, so they never cover the clue or the heading. */
+@media (max-width: 59.99rem) {
+  .toasts {
+    top: auto;
+    bottom: 6.75rem;
+  }
+}

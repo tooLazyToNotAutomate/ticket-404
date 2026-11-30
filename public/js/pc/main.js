@@ -2,7 +2,7 @@
 // "Step back" zooms out, and the printed page is waiting on the table the whole time.
 
 import { findGuess, showAddress } from "../address.js";
-import { bookingQuery, isTicketDownload, readBooking } from "../booking.js";
+import { bookingQuery, isTicketDownload, readBooking, saveTrip } from "../booking.js";
 import { button, el } from "./dom.js";
 import {
   isBlocked, play, setHeartbeat, setMusic, setSound, startComputer, startHum, stopBackground,
@@ -345,6 +345,7 @@ function zoomOut() {
 
 function pickUp() {
   state.done = true;
+  if (booked) saveTrip("found", context.booking);
   stopBackground();
   play("printer");
   setMusic("win");
@@ -423,6 +424,10 @@ document.querySelector("#typed").textContent = typed;
 if (booked) {
   document.title = "404: ticket not found";
   document.querySelector("#trips").href = `/trips/${bookingQuery(context.booking)}`;
+}
+if (context.guess) {
+  const link = el("a", { href: context.guess.href, text: `Did you mean ${context.guess.label}?` });
+  soundToggle.before(link);
 }
 soundToggle.hidden = false;
 soundToggle.addEventListener("click", toggleSound);

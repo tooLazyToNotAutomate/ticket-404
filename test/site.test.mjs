@@ -24,7 +24,7 @@ async function status(path) {
 
 test("real pages and files return 200", async () => {
   const paths = [
-    "/", "/seat/?flight=night", "/extras/", "/details/", "/boarding-pass/", "/pay/", "/js/pc/recorded.js", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg",
+    "/", "/seat/?flight=night", "/extras/", "/details/", "/boarding-pass/", "/pay/", "/js/pc/recorded.js", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg", "/favicon.ico",
     "/img/food-nasi.jpg", "/img/food-paneer.jpg", "/img/food-satay.jpg", "/img/food-fruit.jpg",
     "/img/hd-beach.jpg", "/img/hd-temple.jpg", "/img/hd-lake.jpg", "/img/hd-uluwatu.jpg", "/img/hd-batur.jpg", "/img/hd-sunset.jpg", 
     "/img/desk.jpg", "/img/beach.jpg", "/img/temple.jpg", "/img/rice.jpg", "/img/dance.jpg", "/img/lake.jpg",
@@ -86,6 +86,10 @@ test("typos are guessed only when a real page is close", () => {
   assert.equal(findGuess("/trisp").href, "/trips/");
   assert.equal(findGuess("/old/help.html").href, "/help/");
   assert.equal(findGuess("/xqzplm"), null);
+  assert.equal(findGuess("/detials").href, "/details/");
+  assert.equal(findGuess("/extrsa").href, "/extras/");
+  assert.equal(findGuess("/boarding-pas").href, "/boarding-pass/");
+  assert.equal(findGuess("/tickets/").href, "/trips/");
   assert.equal(findGuess("/"), null);
   assert.equal(showAddress(`/${"x".repeat(90)}`).length, 40);
   assert.equal(showAddress("/%E0%A4%A"), "/%E0%A4%A");
