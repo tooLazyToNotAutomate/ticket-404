@@ -26,6 +26,7 @@ test("real pages and files return 200", async () => {
   const paths = [
     "/", "/seat/?flight=night", "/extras/", "/pay/", "/js/pc/recorded.js", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg",
     "/img/food-nasi.jpg", "/img/food-paneer.jpg", "/img/food-satay.jpg", "/img/food-fruit.jpg",
+    "/img/hd-beach.jpg", "/img/hd-temple.jpg", "/img/hd-lake.jpg", "/img/hd-uluwatu.jpg", "/img/hd-batur.jpg", "/img/hd-sunset.jpg", 
     "/img/beach.jpg", "/img/temple.jpg", "/img/rice.jpg", "/img/dance.jpg", "/img/lake.jpg",
     "/js/pc/voice.js",
     "/css/site.css", "/css/pc.css", "/js/site.js", "/js/booking.js", "/js/address.js",

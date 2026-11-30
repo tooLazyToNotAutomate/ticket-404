@@ -91,36 +91,25 @@ if (cabin) {
   addEventListener("scroll", hide, true);
 }
 
-// The payment page slideshow: the chosen view and meal come first.
+// The payment page slideshow runs by itself, starting with the chosen view.
+// A click, tap, Enter or Space pauses it. It stays still when less motion is requested.
 const track = document.querySelector(".slides");
 if (track) {
-  const chosen = ["view", "meal"].map((kind) =>
-    track.querySelector(`[data-kind="${kind}"][data-key="${booking[kind]}"]`));
-  track.prepend(...chosen);
+  track.prepend(track.querySelector(`[data-key="${booking.view}"]`));
   track.scrollLeft = 0;
 
-  const move = (step) => {
-    const count = track.children.length;
-    const next = (Math.round(track.scrollLeft / track.clientWidth) + step + count) % count;
-    track.scrollTo({ left: next * track.clientWidth });
-  };
-  for (const control of document.querySelectorAll("[data-move]")) {
-    control.addEventListener("click", () => move(Number(control.dataset.move)));
-  }
-
-  const toggle = document.querySelector("#autoplay");
   let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const label = () => {
-    toggle.textContent = playing ? "❚❚" : "▶";
-    toggle.setAttribute("aria-label", playing ? "Pause the slideshow" : "Play the slideshow");
-  };
-  toggle.addEventListener("click", () => {
-    playing = !playing;
-    label();
+  const toggle = () => (playing = !playing);
+  track.addEventListener("click", toggle);
+  track.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    toggle();
   });
-  label();
   setInterval(() => {
-    if (playing && !track.matches(":hover, :focus-within")) move(1);
+    if (!playing) return;
+    const next = (Math.round(track.scrollLeft / track.clientWidth) + 1) % track.children.length;
+    track.scrollTo({ left: next * track.clientWidth });
   }, SLIDE_MS);
 }
 

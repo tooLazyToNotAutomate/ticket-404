@@ -17,24 +17,17 @@
     <ol class="steps" aria-label="Booking progress"><li class="done">Flight</li><li class="done">Seat</li><li class="done">Extras</li><li aria-current="step">Pay</li><li>Ticket</li></ol>
     <main>
       <div class="stage checkout-stage">
-        <section class="carousel" aria-roledescription="carousel" aria-label="Your trip in pictures">
+        <section class="carousel" aria-roledescription="carousel" aria-label="Bali in pictures">
           <h1 class="sr">Payment</h1>
-          <ul class="slides" tabindex="0">
-              <li data-kind="view" data-key="ocean"><img src="/img/beach.jpg" alt="Cliff and turquoise beach"><div><p>Friday, you'll be looking at this.</p><h2>Ocean cliffs</h2></div></li>
-              <li data-kind="view" data-key="rice"><img src="/img/rice.jpg" alt="Green rice terraces"><div><p>Friday, you'll be looking at this.</p><h2>Rice terraces</h2></div></li>
-              <li data-kind="view" data-key="temple"><img src="/img/temple.jpg" alt="Temple on a sea rock"><div><p>Friday, you'll be looking at this.</p><h2>Temple at sunset</h2></div></li>
-              <li data-kind="meal" data-key="veg"><img src="/img/food-nasi.jpg" alt="Fried rice topped with a fried egg, with cucumber and tomato"><div><p>Your meal above the clouds.</p><h2>Nasi goreng with egg</h2></div></li>
-              <li data-kind="meal" data-key="paneer"><img src="/img/food-paneer.jpg" alt="Grilled paneer tikka"><div><p>Your meal above the clouds.</p><h2>Paneer tikka bowl</h2></div></li>
-              <li data-kind="meal" data-key="satay"><img src="/img/food-satay.jpg" alt="Chicken satay with peanut sauce"><div><p>Your meal above the clouds.</p><h2>Chicken satay and rice</h2></div></li>
-              <li data-kind="meal" data-key="fruit"><img src="/img/food-fruit.jpg" alt="A platter of tropical fruit"><div><p>Your meal above the clouds.</p><h2>Tropical fruit box</h2></div></li>
-              <li data-kind="extra" data-key="dance"><img src="/img/dance.jpg" alt="Kecak dancers before a crowd"><div><p>Also waiting for you.</p><h2>Kecak at Uluwatu</h2></div></li>
-              <li data-kind="extra" data-key="lake"><img src="/img/lake.jpg" alt="Temple beside a mountain lake"><div><p>Also waiting for you.</p><h2>Temple on the lake</h2></div></li>
+          <ul class="slides" tabindex="0" aria-label="Photos of Bali. Press to pause or play.">
+            <li data-key="ocean"><img src="/img/hd-beach.jpg" alt="Cliff and turquoise beach"><div><p>Friday, you'll be looking at this.</p><h2>Kelingking Beach</h2></div></li>
+            <li data-key="temple"><img src="/img/hd-temple.jpg" alt="Temple on a sea rock" loading="lazy"><div><p>Friday, you'll be looking at this.</p><h2>Tanah Lot</h2></div></li>
+            <li data-key="rice"><img src="/img/rice.jpg" alt="Green rice terraces" loading="lazy"><div><p>Friday, you'll be looking at this.</p><h2>Rice terraces</h2></div></li>
+            <li data-key="lake"><img src="/img/hd-lake.jpg" alt="Temple beside a mountain lake" loading="lazy"><div><p>Friday, you'll be looking at this.</p><h2>Ulun Danu Bratan</h2></div></li>
+            <li data-key="uluwatu"><img src="/img/hd-uluwatu.jpg" alt="Uluwatu temple above the sea" loading="lazy"><div><p>Friday, you'll be looking at this.</p><h2>Uluwatu</h2></div></li>
+            <li data-key="batur"><img src="/img/hd-batur.jpg" alt="Sunrise seen from Mount Batur" loading="lazy"><div><p>Friday, you'll be looking at this.</p><h2>Sunrise at Mount Batur</h2></div></li>
+            <li data-key="sunset"><img src="/img/hd-sunset.jpg" alt="Sunset on Kuta beach" loading="lazy"><div><p>Friday, you'll be looking at this.</p><h2>Kuta sunset</h2></div></li>
           </ul>
-          <div class="controls">
-            <button type="button" data-move="-1" aria-label="Previous picture">‹</button>
-            <button type="button" id="autoplay" aria-label="Pause the slideshow">❚❚</button>
-            <button type="button" data-move="1" aria-label="Next picture">›</button>
-          </div>
         </section>
         <section class="card checkout" aria-labelledby="pay-title">
           <h2 id="pay-title">Your trip to Bali</h2>
