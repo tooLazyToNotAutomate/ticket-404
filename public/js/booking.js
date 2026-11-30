@@ -22,7 +22,7 @@ const SEAT_EXTRAS = {
 };
 
 export const MEALS = {
-  veg: { name: "Nasi goreng (veg)", price: 0 },
+  veg: { name: "Nasi goreng with egg", price: 0 },
   paneer: { name: "Paneer tikka bowl", price: 299 },
   satay: { name: "Chicken satay and rice", price: 349 },
   fruit: { name: "Tropical fruit box", price: 199 },
