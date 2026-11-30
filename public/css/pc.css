@@ -1331,3 +1331,152 @@ dd {
     padding: 0 0.5rem;
   }
 }
+
+/* Phones: the same rendered desk, computer and printer side by side, with the screen
+   shown close up underneath so its buttons stay easy to tap. */
+@media (max-width: 59.99rem) {
+  .photo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 0;
+  }
+
+  .scene .photo .front {
+    display: none;
+  }
+
+  .scene[data-zoom] .photo .side {
+    --m: calc(1 + (var(--near, 1.16) - 1) * 0.35);
+    position: relative;
+    order: -1;
+    flex: none;
+    align-self: center;
+    width: min(100%, 52vh);
+    height: auto;
+    aspect-ratio: 1.6;
+    overflow: hidden;
+    background: #150e09;
+    border-radius: 12px;
+  }
+
+  .scene[data-zoom="0"] .photo .side {
+    --m: 1;
+    width: min(100%, 64vh);
+  }
+
+  /* The picture, cropped to the monitor and printer. */
+  .scene .photo .side::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/img/desk.jpg") 73.7% 60% / 123.46% 111.12% no-repeat;
+    transform-origin: 40% 40%;
+    scale: var(--m);
+    transition: scale 1.1s ease-out;
+  }
+
+  .scene[data-zoom] .photo :is(.printer, .note, .poster) {
+    display: none;
+  }
+
+  /* The sheet in the printer's front tray. */
+  .scene[data-zoom] .photo .pickup {
+    top: calc(40% + 29% * var(--m));
+    right: auto;
+    bottom: auto;
+    left: calc(40% + 30.5% * var(--m));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19%;
+    height: 12%;
+    min-height: 44px;
+    padding: 0 2px;
+    background:
+      repeating-linear-gradient(90deg, #4a4440 0 2px, transparent 2px 4px, #4a4440 4px 7px,
+          transparent 7px 9px) bottom 4px center / 70% 9px no-repeat,
+      linear-gradient(#6f6762 0, #bdb4ae 18%, #d6cec8 60%, #cbc2bc 100%);
+    border: 0;
+    clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+    transform: none;
+    box-shadow: none;
+    font-size: 0.8125rem;
+    transition: height 0.9s ease-out;
+  }
+
+  .scene[data-zoom="1"] .photo .pickup {
+    height: 18%;
+  }
+
+  .scene[data-zoom="0"] .photo .pickup {
+    width: 22%;
+    height: 27%;
+    filter: drop-shadow(0 0 6px var(--green)) drop-shadow(0 0 14px var(--green));
+  }
+
+  .scene[data-zoom] .photo .pickup span {
+    background: transparent;
+  }
+
+  .scene.ejecting .photo .pickup {
+    animation: eject 900ms ease-in forwards;
+  }
+
+  .scene .photo .screen {
+    min-height: 10rem;
+  }
+
+  .scene .photo .buzz {
+    top: 0.35rem;
+    right: 0.35rem;
+  }
+
+  .scene .photo .brand {
+    padding: 0;
+  }
+}
+
+/* Step back always stands out. */
+.hud .calm:not(:disabled) {
+  box-shadow: 0 0 0 3px var(--green);
+}
+
+.hud .calm.hint:not(:disabled) {
+  box-shadow: 0 0 0 5px var(--green), 0 0 16px var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene .photo .side::before {
+    transition: none !important;
+  }
+}
+
+/* Phones: messages drop over the picture, clear of the screen's buttons. */
+@media (max-width: 59.99rem) {
+  .toasts {
+    top: 0.5rem;
+    bottom: auto;
+  }
+
+  .toasts .alert {
+    font-size: 1.05rem;
+  }
+
+  .toasts .message {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* The ticket's green outline once the visitor has stepped all the way back. The paper's
+   slanted cut would hide it, so the cut is dropped here. */
+.scene[data-zoom="0"] .photo .pickup,
+.scene[data-zoom="0"] .pickup {
+  clip-path: none;
+  filter: none;
+  outline: 4px solid var(--green);
+  outline-offset: 2px;
+  box-shadow: 0 0 20px 6px rgb(157 255 122 / 70%);
+}
