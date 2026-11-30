@@ -984,3 +984,167 @@ dd {
     font-size: 1rem;
   }
 }
+
+/* The printer announces itself when the page opens. */
+.buzz {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.75rem;
+  z-index: 3;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  background: #ffcf7b;
+  color: #121210;
+  border-radius: 8px;
+  font-weight: 700;
+  pointer-events: none;
+  animation: buzz 0.12s linear 14 alternate;
+}
+
+@keyframes buzz {
+  from {
+    translate: -3px 0;
+    rotate: -3deg;
+  }
+
+  to {
+    translate: 3px 0;
+    rotate: 3deg;
+  }
+}
+
+.world,
+.photo {
+  display: contents;
+}
+
+/* Wide screens: one rendered desk with the screen, buttons and paper placed on it. */
+@media (min-width: 60rem) {
+  .scene,
+  .scene[data-zoom] {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #150e09;
+  }
+
+  .world {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 1600px;
+    height: 900px;
+    margin: -450px 0 0 -800px;
+    scale: var(--fit, 0.6);
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: url("/img/desk.jpg") center / 100% 100%;
+    transform-origin: 40% 26%;
+    transition: scale 280ms ease-out;
+    scale: 1.3;
+  }
+
+  .scene[data-zoom="3"] .photo {
+    scale: 1.55;
+  }
+
+  .scene[data-zoom="1"] .photo {
+    scale: 1.14;
+  }
+
+  .scene[data-zoom="0"] .photo {
+    scale: 1;
+  }
+
+  .scene[data-zoom] .photo .monitor {
+    position: absolute;
+    top: 12.6%;
+    left: 19.1%;
+    width: 39%;
+    height: 47.4%;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .scene .photo .screen {
+    height: 100%;
+    min-height: 0;
+    padding: 2.4rem 0.5rem 0.5rem;
+    background: radial-gradient(circle at 50% 40%, #12807f, #064a4c);
+    border: 0;
+    border-radius: 6px;
+  }
+
+  .scene .photo .brand,
+  .scene .photo .front,
+  .scene .photo .printer,
+  .scene[data-zoom] .photo .poster,
+  .scene[data-zoom] .photo .note {
+    display: none;
+  }
+
+  .scene[data-zoom] .photo .side {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    background: none;
+    pointer-events: none;
+  }
+
+  /* The sheet of paper standing in the printer. */
+  .scene[data-zoom] .photo .pickup {
+    top: 34.4%;
+    right: auto;
+    bottom: auto;
+    left: 67.8%;
+    width: 14.4%;
+    height: 15.6%;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .scene[data-zoom="0"] .photo .pickup {
+    box-shadow: 0 0 0 6px var(--green), 0 0 40px 12px rgb(157 255 122 / 60%);
+    font-size: 1.5rem;
+  }
+
+  .photo .buzz {
+    top: 27%;
+    right: auto;
+    left: 69%;
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buzz {
+    animation: none;
+  }
+
+  .photo {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 60rem) {
+  .scene .photo .window .window-body {
+    font-size: 1.05rem;
+  }
+
+  .scene .photo .window-body p {
+    margin: 0.4rem 0;
+  }
+}

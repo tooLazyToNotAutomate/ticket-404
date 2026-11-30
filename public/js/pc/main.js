@@ -58,6 +58,12 @@ function say(text) {
   announce.textContent = text;
 }
 
+// Scales the 1600 x 900 desk picture to the space available.
+const fitDesk = new ResizeObserver(([entry]) => {
+  const { width, height } = entry.contentRect;
+  entry.target.style.setProperty("--fit", Math.min(width / 1600, height / 900));
+});
+
 /** Builds the desk once. Later changes only update the parts inside it. */
 function buildScene() {
   const clue = el("p", { className: "clue", text: PRINTER_CLUE });
@@ -100,9 +106,15 @@ function buildScene() {
   const stepBack = button("⟵ Step back", zoomOut, "key calm");
   const hud = el("div", { className: "hud" }, thought, clock, stepBack);
 
-  const scene = el("div", { className: "scene" }, monitor, front, side);
+  const buzz = el("p", { className: "buzz", "aria-hidden": "true", text: "BZZZT! BZZZT!" });
+  side.append(buzz);
+  // On wide screens everything sits inside one picture of the desk, which zooms as a whole.
+  const photo = el("div", { className: "photo" }, monitor, front, side);
+  const scene = el("div", { className: "scene" }, el("div", { className: "world" }, photo));
   stage.replaceChildren(el("h1", { className: "sr", text: "The ticket computer" }), toasts, scene, hud);
-  view = { scene, clue, dialog, popups, paper, paperLabel, alert, message, thought, clock, stepBack };
+  fitDesk.disconnect();
+  fitDesk.observe(scene);
+  view = { scene, buzz, clue, dialog, popups, paper, paperLabel, alert, message, thought, clock, stepBack };
 }
 
 /** Draws the current problem inside the window. */
@@ -162,6 +174,7 @@ function drawSurroundings() {
   const atDesk = state.zoom === 0;
   const minutes = Math.max(1, GATE_MINUTES - state.panic);
   view.scene.dataset.zoom = state.zoom;
+  view.buzz.hidden = state.step > 0;
   view.thought.textContent = atDesk ? "…Wait. Is that a printer?" : state.thought;
   view.clock.textContent = `⏰ Gate closes in ${minutes} min`;
   view.clock.classList.toggle("urgent", minutes <= 6);
@@ -378,7 +391,7 @@ function toggleSound() {
   if (state.done) return setMusic("win");
   if (state.zoom === 0) return startHum();
 
-  playStep();
+  playStep(onOpening ? "printer" : undefined);
   startPanicAudio();
   if (onOpening) view.dialog.querySelector(".choices button").focus({ preventScroll: true });
 }
