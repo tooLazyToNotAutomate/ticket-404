@@ -15,6 +15,7 @@ const TYPES = {
   ".js": "text/javascript; charset=utf-8",
   ".mp3": "audio/mpeg",
   ".svg": "image/svg+xml",
+  ".webp": "image/webp",
 };
 
 async function findFile(url) {
