@@ -1,6 +1,6 @@
-// The ending: the page that was in the printer all along, plus the Overthinking Report.
+// The ending: the ticket that was in the printer all along, ready to save and use.
 
-import { BOOKING_CODE, FLIGHTS, bookingQuery } from "../booking.js";
+import { BOOKING_CODE, FLIGHTS, MEALS, VIEWS, bookingQuery, rupees, totalPrice } from "../booking.js";
 import { button, el } from "./dom.js";
 
 function fact(label, value) {
@@ -34,10 +34,15 @@ function printedPage({ booked, booking, typed, guess }) {
   if (booked) {
     const flight = FLIGHTS[booking.flight];
     return boardingPass("Boarding pass · Paperwing Air", ["DEL", "Delhi"], ["DPS", "Bali"], [
-      ["Booking", BOOKING_CODE],
       ["Flight", flight.number],
-      ["Departs", flight.time],
+      ["Boarding", flight.boards],
+      ["Gate", "B4"],
       ["Seat", booking.seat],
+      ["Departs", flight.time],
+      ["Booking", BOOKING_CODE],
+      ["Meal", MEALS[booking.meal].name],
+      ["First view", VIEWS[booking.view].name],
+      ["Paid", rupees(totalPrice(booking))],
     ]);
   }
   return boardingPass(
@@ -48,7 +53,7 @@ function printedPage({ booked, booking, typed, guess }) {
   );
 }
 
-function report({ panic, payAgain, theory }) {
+function report({ panic, payAgain, loops, theory }) {
   return el(
     "section",
     { className: "report" },
@@ -57,18 +62,31 @@ function report({ panic, payAgain, theory }) {
       "dl",
       {},
       fact("Errors fought", String(panic)),
-      fact("Times you nearly paid again", String(payAgain)),
-      fact("Distance to your paper", "12 cm"),
-      fact("Wildest theory", theory ? `“${theory}”` : "None"),
+      fact("Tried to pay again", String(payAgain)),
+      fact("Laps of panic", String(loops)),
+      fact("Distance to your ticket", "12 cm"),
     ),
-    el("p", { text: "Also: your phone was on the wrong time zone. You have three hours." }),
+    theory && el("p", { text: `Last worry: “${theory}”` }),
+  );
+}
+
+function nextSteps() {
+  return el(
+    "p",
+    { className: "relief" },
+    el("b", { text: "Breathe. You still have three hours: " }),
+    "your phone was on the wrong time zone. Save this pass, carry your passport and head to Gate B4.",
   );
 }
 
 function exits({ booked, booking, guess, onRestart }) {
   const nav = el("nav", { className: "exits", "aria-label": "Where to go next" });
   if (booked) {
-    nav.append(el("a", { className: "key main", href: `/trips/${bookingQuery(booking)}`, text: "Open My Trips" }));
+    const trip = `/trips/${bookingQuery(booking)}&ticket=found`;
+    nav.append(
+      button("⬇ Save my ticket", () => window.print(), "key main"),
+      el("a", { className: "key", href: trip, text: "Get ready to fly" }),
+    );
   } else if (guess) {
     nav.append(el("a", { className: "key main", href: guess.href, text: `Go to ${guess.label}` }));
   }
@@ -79,7 +97,7 @@ function exits({ booked, booking, guess, onRestart }) {
 export function buildEnding(context) {
   const heading = el("h1", {
     tabindex: "-1",
-    text: context.panic === 0 ? "You looked at the printer." : "It was in the printer.",
+    text: context.panic === 0 ? "You looked at the printer." : "Found it! It was in the printer.",
   });
   const line =
     context.panic === 0
@@ -91,7 +109,7 @@ export function buildEnding(context) {
     { className: "ending" },
     el("div", { className: "ending-head" }, heading, el("p", { text: line })),
     printedPage(context),
-    el("div", {}, report(context), exits(context)),
+    el("div", {}, context.booked && nextSteps(), report(context), exits(context)),
   );
   return { section, heading };
 }

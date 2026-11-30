@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 
 import { findGuess, showAddress } from "../public/js/address.js";
-import { SEATS, bookingQuery, isTicketDownload, readBooking } from "../public/js/booking.js";
+import {
+  SEATS, bookingQuery, isTicketDownload, readBooking, totalPrice,
+} from "../public/js/booking.js";
+import { RECORDED } from "../public/js/pc/recorded.js";
+import { LINES } from "../public/js/pc/story.js";
 import { server } from "../serve.mjs";
 
 let base;
@@ -20,7 +24,7 @@ async function status(path) {
 
 test("real pages and files return 200", async () => {
   const paths = [
-    "/", "/seat/?flight=night", "/pay/", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg",
+    "/", "/seat/?flight=night", "/extras/", "/pay/", "/js/pc/recorded.js", "/booked/", "/trips/", "/help/", "/credits/", "/favicon.svg",
     "/img/beach.jpg", "/img/temple.jpg", "/img/rice.jpg", "/img/dance.jpg", "/img/lake.jpg",
     "/js/pc/voice.js",
     "/css/site.css", "/css/pc.css", "/js/site.js", "/js/booking.js", "/js/address.js",
@@ -48,9 +52,15 @@ test("every seat on the seat map is accepted", async () => {
 });
 
 test("only known flights and seats are accepted", () => {
-  assert.deepEqual(readBooking("?flight=night&seat=14C"), { flight: "night", seat: "14C" });
-  assert.deepEqual(readBooking("?flight=toString&seat=<b>"), { flight: "morning", seat: "12A" });
-  assert.equal(bookingQuery({ flight: "night", seat: "14C" }), "?flight=night&seat=14C");
+  const chosen = { flight: "night", seat: "14C", meal: "satay", view: "rice" };
+  assert.deepEqual(readBooking(bookingQuery(chosen)), chosen);
+  assert.deepEqual(readBooking("?flight=toString&seat=<b>&meal=constructor&view="), {
+    flight: "morning", seat: "12A", meal: "veg", view: "ocean",
+  });
+});
+
+test("the fare adds extra space and the meal", () => {
+  assert.equal(totalPrice({ flight: "night", seat: "12A", meal: "satay" }), 14999 + 899 + 349);
 });
 
 test("only the download address counts as a booked visitor", () => {
@@ -58,6 +68,13 @@ test("only the download address counts as a booked visitor", () => {
   assert.equal(isTicketDownload("/tickets/download/BALI-7Q4/"), true);
   assert.equal(isTicketDownload("/tickets/download/OTHER"), false);
   assert.equal(isTicketDownload("/nope"), false);
+});
+
+test("every recording named in the list exists", async () => {
+  for (const id of RECORDED) {
+    assert.ok(Object.hasOwn(LINES, id), id);
+    assert.equal(await status(`/audio/${id}.mp3`), 200, id);
+  }
 });
 
 test("typos are guessed only when a real page is close", () => {

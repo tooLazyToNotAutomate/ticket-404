@@ -57,6 +57,8 @@ const SOUNDS = {
   click: () => noise({ length: 0.02, frequency: 2800 }),
   startup: () => [262, 392, 523, 659, 784].forEach((from, i) =>
     tone({ from, at: i * 0.12, length: 0.8, type: "triangle" })),
+  alarm: () => repeat(3, (i) =>
+    tone({ from: 988, to: 740, at: i * 0.18, length: 0.14, volume: 0.07 })),
   // The two-note chime before an airport announcement.
   chime: () => [659, 523].forEach((from, i) =>
     tone({ from, at: i * 0.35, length: 0.7, type: "sine", volume: 0.14 })),

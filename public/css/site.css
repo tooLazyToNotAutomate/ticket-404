@@ -284,33 +284,6 @@ main {
   text-shadow: none;
 }
 
-.hero.short {
-  min-height: 18rem;
-}
-
-.hero.short h1 {
-  max-width: 22ch;
-  font-size: clamp(1.75rem, 5vw, 3rem);
-}
-
-.hero .tick {
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  margin-bottom: 0.75rem;
-  border-radius: 50%;
-  background: #14804a;
-  font-size: 1.75rem;
-  animation: pop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes pop {
-  from {
-    transform: scale(0.4);
-  }
-}
-
 /* Search and fares */
 .search {
   position: relative;
@@ -520,36 +493,98 @@ small {
   }
 }
 
-/* Seat map */
-.seat-page {
-  display: grid;
+/* Booking steps that fit on one screen. */
+.fit {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.fit .steps {
+  padding-block: 0.35rem;
+}
+
+.fit main {
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(100% - 1rem, 72rem);
+  min-height: 0;
+  margin: 0 auto;
+  padding-bottom: 0.5rem;
+}
+
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.headline h1,
+.headline p {
+  margin: 0;
+}
+
+.headline h1 {
+  font-size: clamp(1.35rem, 4vw, 2.25rem);
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  padding-top: 1rem;
-  justify-items: center;
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.intro {
-  text-align: center;
+.dock p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  line-height: 1.25;
 }
 
+.dock strong {
+  font-size: 1.5rem;
+}
+
+.dock span {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+/* The plane: nose at the top on phones, nose to the left on wide screens. */
 .legend {
   display: flex;
-  justify-content: center;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
   font-size: 0.875rem;
 }
 
 .legend li {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .legend i {
   display: grid;
   place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.1rem;
+  height: 1.1rem;
   border: 2px solid var(--blue);
   border-radius: 6px 6px 3px 3px;
   font-style: normal;
@@ -565,77 +600,104 @@ small {
   border-color: #d5dce7;
 }
 
-.seat-page form {
-  width: min(100%, 26rem);
+.legend .more {
+  background: #d3f5e4;
+  border-color: #0d7a4f;
+}
+
+#seat-form {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
 }
 
 .plane {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: min(100%, 25rem);
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.nose {
-  display: grid;
-  place-items: end center;
-  height: 7rem;
-  background: var(--card);
-  border: 3px solid #b8c4d6;
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+.wing,
+.tail {
+  position: absolute;
+  background: linear-gradient(135deg, #dfe6f1, #aab8cd);
 }
 
-.nose span {
-  width: 38%;
-  height: 1.5rem;
-  margin-bottom: 1rem;
+.wing,
+.tail {
+  display: none;
+}
+
+.body {
+  position: relative;
+  width: 100%;
+  padding: 2.5rem 0.35rem 1rem;
+  background: var(--card);
+  border: 3px solid #b8c4d6;
+  border-radius: 45% 45% 2rem 2rem / 4.5rem 4.5rem 2rem 2rem;
+}
+
+.cockpit {
+  position: absolute;
+  top: 0.75rem;
+  left: 38%;
+  width: 24%;
+  height: 1rem;
   background: #27405f;
   border-radius: 50% 50% 30% 30% / 100% 100% 30% 30%;
-}
-
-.cabin {
-  padding: 0.5rem 0.35rem 1.5rem;
-  background: var(--card);
-  border: 3px solid #b8c4d6;
-  border-top: 0;
-  border-radius: 0 0 40% 40% / 0 0 5rem 5rem;
 }
 
 .row,
 .letters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) 1.75rem repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 1.5rem repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: 0.25rem;
-  margin: 0 0 0.35rem;
+  gap: 0.2rem;
+  margin: 0 0 0.2rem;
   text-align: center;
 }
 
-.letters {
+.letters,
+.row > b {
   color: var(--soft);
   font-size: 0.875rem;
   font-weight: 700;
 }
 
-.row > b {
-  color: var(--soft);
-  font-size: 0.875rem;
+.row.space {
+  margin-block: 0.4rem;
 }
 
 .seat {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 46px;
+  min-height: 44px;
   border: 2px solid var(--blue);
   border-radius: 12px 12px 6px 6px;
   background: #eef4ff;
   font-weight: 700;
   cursor: pointer;
+  transition: transform 150ms ease-out;
 }
 
-.seat input {
+.seat:hover {
+  transform: scale(1.08);
+}
+
+.space .seat {
+  background: #d3f5e4;
+  border-color: #0d7a4f;
+}
+
+.seat input,
+.pick input {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -649,90 +711,213 @@ small {
   color: #1d0d00;
 }
 
-.seat:has(input:focus-visible) {
+.seat:has(input:focus-visible),
+.pick:has(input:focus-visible) {
   outline: 3px solid var(--ink);
   outline-offset: 1px;
 }
 
-.seat.taken {
+.seat.taken,
+.space .seat.taken {
   background: #d5dce7;
   border-color: #d5dce7;
   color: #536278;
   cursor: default;
+  transform: none;
 }
 
-.exit {
-  display: flex;
-  justify-content: space-between;
-  margin: 0.75rem 0;
-  padding: 0.35rem 0.25rem;
-  border-block: 2px dashed var(--sun);
-  color: #8f3f00;
-  font-size: 0.875rem;
+@media (min-width: 60rem) {
+  .plane {
+    --seat: clamp(2.75rem, calc((100dvh - 22rem) / 7.5), 3.5rem);
+    align-items: center;
+    width: min(100%, 60rem);
+  }
+
+  .wing,
+  .tail {
+    display: block;
+  }
+
+  .wing {
+    left: 36%;
+    width: 34%;
+    height: calc(50% - var(--seat) * 3.4);
+  }
+
+  .top-wing {
+    top: 0;
+    clip-path: polygon(62% 0, 82% 0, 72% 100%, 0 100%);
+  }
+
+  .bottom-wing {
+    bottom: 0;
+    clip-path: polygon(0 0, 72% 0, 82% 100%, 62% 100%);
+  }
+
+  .tail {
+    right: 3%;
+    width: 9rem;
+    height: min(100%, calc(var(--seat) * 11));
+    clip-path: polygon(70% 0, 100% 0, 75% 50%, 100% 100%, 70% 100%, 0 52%, 0 48%);
+  }
+
+  .body {
+    z-index: 1;
+    width: auto;
+    margin-right: 3rem;
+    padding: 0.75rem 3rem 0.75rem 7rem;
+    border-radius: 11rem 4rem 4rem 11rem / 50% 3rem 3rem 50%;
+  }
+
+  .cockpit {
+    top: 32%;
+    left: 2rem;
+    width: 1.5rem;
+    height: 36%;
+    border-radius: 100% 30% 30% 100% / 50%;
+  }
+
+  .cabin {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .row,
+  .letters {
+    grid-template-columns: var(--seat);
+    grid-template-rows: repeat(3, var(--seat)) 1.5rem repeat(3, var(--seat));
+    margin: 0;
+  }
+
+  .letters {
+    grid-template-columns: 1.25rem;
+  }
+
+  .row.space {
+    margin: 0 0.6rem;
+  }
+
+  .seat {
+    min-height: 0;
+    height: var(--seat);
+    border-radius: 6px 12px 12px 6px;
+  }
+}
+
+/* Meal and view */
+.picks {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picks legend {
+  margin-bottom: 0.35rem;
   font-weight: 700;
 }
 
-.dock {
-  position: sticky;
-  bottom: 0;
+.meals {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.views {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pick {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.75rem;
-  padding: 0.75rem 1rem;
+  justify-content: center;
+  padding: 0.5rem;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 3px solid var(--line);
   border-radius: var(--radius);
+  text-align: center;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform 150ms ease-out, border-color 150ms ease-out;
+  corner-shape: squircle;
+}
+
+.pick:hover {
+  transform: translateY(-3px);
+}
+
+.pick:has(input:checked) {
+  border-color: var(--sun);
+  background: #fff4ea;
   box-shadow: var(--shadow);
 }
 
-.dock p {
-  margin: 0;
+.emoji {
+  font-size: clamp(1.5rem, 6vh, 3.5rem);
+  line-height: 1.2;
 }
 
-.dock strong {
-  font-size: 1.5rem;
-}
-
-@media (min-width: 64rem) {
-  .seat-page {
-    grid-template-columns: 1fr 26rem;
-    align-items: start;
-    justify-items: start;
-    max-width: 60rem;
-  }
-
-  .intro {
-    position: sticky;
-    top: 2rem;
-    padding-top: 4rem;
-    text-align: left;
-  }
-
-  .legend {
-    justify-content: flex-start;
-  }
-}
-
-/* Payment, success, trips */
-.split {
-  display: grid;
-  gap: 1rem;
-  max-width: 60rem;
-  padding-top: 1rem;
-}
-
-.banner {
+.view img {
   width: 100%;
-  height: 14rem;
-  margin-top: 1rem;
+  height: clamp(4.5rem, 22vh, 15rem);
+  margin-bottom: 0.35rem;
   object-fit: cover;
+  border-radius: 12px;
+}
+
+@media (min-width: 60rem) {
+  .meals {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Payment */
+.preview {
+  position: relative;
+  flex: 1;
+  min-height: 6rem;
+  overflow: hidden;
   border-radius: var(--radius);
 }
 
-.checkout {
-  align-self: start;
+.preview img,
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem 1rem 0.75rem;
+  background: linear-gradient(transparent, rgb(5 20 40 / 85%));
+  color: #fff;
+}
+
+.preview p,
+.preview h1 {
+  margin: 0;
+}
+
+.checkout h2 {
+  margin: 0 0 0.5rem;
+}
+
+.bill {
+  display: block;
+}
+
+.bill div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--line);
 }
 
 .wallet,
@@ -740,10 +925,11 @@ small {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin: 0.5rem 0;
 }
 
 .wallet {
-  padding: 0.75rem 1rem;
+  padding: 0.5rem 1rem;
   border: 2px solid var(--blue);
   border-radius: 12px;
   background: #eef4ff;
@@ -755,29 +941,138 @@ small {
 }
 
 .total strong {
-  font-size: 1.75rem;
+  font-size: 2rem;
 }
 
-.note {
-  margin-bottom: 0;
-  color: var(--soft);
-  font-size: 0.875rem;
-  text-align: center;
+.button.big {
+  min-height: 56px;
+  font-size: 1.25rem;
 }
 
-@media (min-width: 52rem) {
-  .split {
+@media (min-width: 60rem) {
+  .checkout-stage {
+    display: grid;
     grid-template-columns: 1.3fr 1fr;
-  }
-
-  .split h1 + .card {
-    margin-bottom: 0;
+    gap: 1rem;
+    padding-block: 0.5rem 1rem;
   }
 
   .checkout {
-    margin-top: 3.6rem;
+    align-self: center;
   }
 }
+
+/* Confirmation */
+.party {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.75rem;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  isolation: isolate;
+}
+
+.backdrop {
+  z-index: -2;
+  animation: drift 14s ease-out both;
+}
+
+.party::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(5 20 40 / 55%);
+}
+
+.confirmed {
+  margin: 0;
+  padding: 0 1.25rem;
+  border: 6px solid #fff;
+  border-radius: 18px;
+  background: #0d8a55;
+  box-shadow: 0 0 0 8px rgb(18 183 106 / 45%);
+  font-size: clamp(2.25rem, 10vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  transform: rotate(-3deg);
+  animation: slam 700ms cubic-bezier(0.2, 1.7, 0.4, 1) both;
+}
+
+.party h1 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 50%);
+  animation: rise 500ms 450ms ease-out both;
+}
+
+.summary {
+  width: min(100%, 40rem);
+  color: var(--ink);
+  text-align: left;
+  animation: rise 500ms 700ms ease-out both;
+}
+
+.summary dl {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 0.75rem;
+}
+
+#confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#confetti i {
+  position: absolute;
+  top: -1.5rem;
+  width: 0.6rem;
+  height: 1rem;
+  animation: fall linear forwards;
+}
+
+.flyer {
+  position: absolute;
+  top: 8%;
+  left: -10%;
+  font-size: 4rem;
+  pointer-events: none;
+  animation: fly 2.8s 300ms ease-in-out forwards;
+}
+
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: scale(3) rotate(-18deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), 105vh) rotate(720deg);
+  }
+}
+
+@keyframes fly {
+  to {
+    left: 110%;
+    top: 2%;
+  }
+}
+
 
 dl {
   display: grid;
@@ -791,11 +1086,6 @@ dd {
   font-weight: 700;
 }
 
-.overlap {
-  position: relative;
-  margin-top: -3rem;
-}
-
 .trip img {
   width: calc(100% + 2.5rem);
   max-width: none;
@@ -803,6 +1093,11 @@ dd {
   margin: -1.25rem -1.25rem 0;
   object-fit: cover;
   border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.checklist {
+  padding-left: 1.25rem;
+  list-style: disc;
 }
 
 .status {
@@ -846,6 +1141,11 @@ footer a {
   color: #fff;
 }
 
+.status.good {
+  background: #d3f5e4;
+  color: #0a5c3b;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -853,4 +1153,101 @@ footer a {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Fitting every booking step on one screen. */
+.fit .stage {
+  max-width: 72rem;
+  padding-inline: 0.75rem;
+}
+
+.fit .party {
+  max-width: none;
+}
+
+.wing,
+.tail {
+  background: linear-gradient(135deg, #c8d4e8, #8398b8);
+}
+
+@media (max-width: 59.99rem) {
+  .fit .steps {
+    display: none;
+  }
+
+  .fit .logo span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .fit .stage {
+    gap: 0.3rem;
+    padding-top: 0.35rem;
+  }
+
+  .fit .legend {
+    gap: 0.1rem 0.75rem;
+  }
+
+  .fit .seat {
+    min-height: clamp(2.1rem, calc((100dvh - 17rem) / 10.5), 2.75rem);
+  }
+
+  .fit .body {
+    padding: 1.5rem 0.35rem 0.25rem;
+  }
+
+  .fit .cockpit {
+    top: 0.35rem;
+  }
+
+  .fit .row.space {
+    margin-block: 0.2rem;
+  }
+
+  .fit .letters {
+    margin-bottom: 0;
+  }
+
+  .fit .view img {
+    height: clamp(3.5rem, 12vh, 12rem);
+  }
+
+  .fit .emoji {
+    font-size: 1.5rem;
+  }
+
+  .fit .pick {
+    padding: 0.3rem;
+    font-size: 0.875rem;
+  }
+
+  .fit .confirmed {
+    border-width: 4px;
+  }
+
+  .fit .summary {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-height: 46rem) {
+  .fit .confirmed {
+    font-size: clamp(2rem, 11vh, 4.5rem);
+  }
+
+  .fit .party h1 {
+    font-size: 1.75rem;
+  }
+
+  .fit .summary {
+    padding: 0.75rem 1rem;
+  }
+}
+
+.button.big {
+  gap: 0.35em;
 }

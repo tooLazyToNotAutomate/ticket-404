@@ -1,15 +1,65 @@
-// The words, voices and sounds for each problem. `booked` is true when the visitor came
-// from "Download ticket", and false when they typed some other missing address.
+// The words, voices and sounds. `booked` is true when the visitor came from
+// "Download ticket", and false when they typed some other missing address.
 
 export const PRINTER_CLUE = "PRINTER: 1 PAGE PRINTED.";
 export const ESTIMATES = ["2 minutes left", "4,817 years left", "1 second left"];
 
-const line = (who, text, speech) => ({ who, text, speech });
+// Spoken lines. The words here must match the ones used to record the audio.
+export const LINES = {
+  friend1: "I'm at the airport! You've got the ticket, right?",
+  friend2: "Why aren't you picking up? Boarding starts soon!",
+  friend3: "Bro! They're calling our row! Where are you?",
+  friend4: "Please... please don't tell me you paid twice.",
+  airport1: "Attention please. Check-in for the flight to Bali is now open.",
+  airport2: "Attention please. Boarding has started for the flight to Bali.",
+  airport3: "This is the final boarding call for the flight to Bali. The gate closes in five minutes.",
+  airport4: "Passenger travelling to Bali, please report to the gate immediately.",
+  mum1: "Beta! Are you still on the internet? I need to call your aunty!",
+  mum2: "How many times do I have to tell you? Get off that computer!",
+  system1: "Warning. Ticket not found.",
+  system2: "Critical error. Please do not panic.",
+};
 
-export function buildSteps({ booked, typed, flightNumber }) {
+// A new worry for every button pressed.
+export const THOUGHTS = [
+  "Maybe it's just slow.",
+  "Did the money actually go? Yes. It did.",
+  "Should I refresh? What if refreshing cancels it?",
+  "The seat was right there. Is someone else in it now?",
+  "I should have taken a screenshot.",
+  "Who do I even call at this hour?",
+  "What if my friend boards without me?",
+  "Maybe I typed my own name wrong.",
+  "One more click will definitely fix this.",
+  "Is it the Wi-Fi? It's always the Wi-Fi.",
+  "What if the booking only exists in my head?",
+  "Mum was right about this computer.",
+  "I told everyone I was going to Bali.",
+  "If I pay again, I'll definitely get it. Right?",
+  "Why is everything shouting?",
+  "I have clicked this before. Why am I clicking it again?",
+];
+
+export const GATE_ALERTS = [
+  "GATE CLOSES SOON",
+  "BOARDING NOW",
+  "FINAL CALL FOR BALI",
+  "YOUR NAME IS BEING CALLED",
+  "SEAT ABOUT TO BE RELEASED",
+];
+
+export const SPAM = [
+  "Error 404: ticket still missing",
+  "Do you want to panic? [Yes]",
+  "TICKET.EXE has stopped",
+  "Low disk space on Drive C:",
+  "Payment received. Again?",
+  "Unknown error: very unknown",
+  "Are you sure you are sure?",
+];
+
+export function buildSteps({ booked, typed }) {
   const thing = booked ? "ticket.txt" : "the page";
-  const spoken = flightNumber.replace("PW", "P W");
-  const pa = (text) => line("airport", text, text.replace(flightNumber, spoken));
 
   return [
     {
@@ -19,12 +69,7 @@ export function buildSteps({ booked, typed, flightNumber }) {
         ? "We found your money immediately."
         : `The ticket computer has looked for ${typed}. Briefly.`,
       choices: [{ label: booked ? "Download again" : "Search again" }],
-      thought: "It's probably loading.",
-      voice: line("friend",
-        booked
-          ? "I'm at the airport. You've got the ticket, right?"
-          : "I'm at the airport. You found it, right?",
-      ),
+      voices: ["friend1"],
       sound: "error",
     },
     {
@@ -32,10 +77,8 @@ export function buildSteps({ booked, typed, flightNumber }) {
       title: `Downloading ${thing}`,
       text: "Time remaining:",
       choices: [{ label: "Wait" }, { label: "Cancel" }, { label: "Try again" }],
-      thought: "Why did the payment load so fast, then?",
-      voice: pa(`Check-in is now open for flight ${flightNumber} to Bali.`),
+      voices: ["airport1", "system1"],
       sound: "crunch",
-      voiceSound: "chime",
     },
     {
       id: "mum",
@@ -49,10 +92,8 @@ export function buildSteps({ booked, typed, flightNumber }) {
           sound: "dialup",
         },
       ],
-      thought: "Does Mum know something I don't?",
-      voice: line("mum", "Are you still on the internet? I need to call your aunty!"),
+      voices: ["mum1", "mum2"],
       sound: "phone",
-      voiceDelay: 2300,
     },
     {
       id: "keyboard",
@@ -62,8 +103,7 @@ export function buildSteps({ booked, typed, flightNumber }) {
         { label: "F1", reply: "F1 accepted from a keyboard that isn't there." },
         { label: "Check under the desk", reply: "You find a coin and no answers." },
       ],
-      thought: "What if I paid for someone else's holiday?",
-      voice: line("friend", "Why aren't you picking up? Boarding starts soon!"),
+      voices: ["friend2", "airport4"],
       sound: "error",
     },
     {
@@ -71,10 +111,8 @@ export function buildSteps({ booked, typed, flightNumber }) {
       title: "TICKET.EXE is not responding",
       text: "Moving it will surely help.",
       choices: [{ label: "Move it" }, { label: "End task", reply: "The task ends. Its feelings do not." }],
-      thought: "I'm the only person this has ever happened to.",
-      voice: pa(`Attention please. Boarding has started for flight ${flightNumber} to Bali.`),
+      voices: ["airport2", "system2"],
       sound: "error",
-      voiceSound: "chime",
     },
     {
       id: "printer",
@@ -85,19 +123,16 @@ export function buildSteps({ booked, typed, flightNumber }) {
         { label: "Shout at the cable", reply: "The cable has heard worse." },
         { label: "Check ink again", reply: "Still out of blue. Still full of black." },
       ],
-      thought: "What if Bali was never real?",
-      voice: line("friend", "Hello? Where are you? They're calling our row!"),
+      voices: ["friend3", "airport4"],
       sound: "printer",
     },
     {
       id: "peak",
       title: "Something went very wrong",
       text: booked ? "No ticket. No plan. One enormous button." : "No page. No plan. One enormous button.",
-      choices: [{ label: "PAY AGAIN" }],
-      thought: "What if I'm the typo?",
-      voice: pa(`Final boarding call for flight ${flightNumber} to Bali. The gate closes in five minutes.`),
+      choices: [],
+      voices: ["airport3", "friend4"],
       sound: "error",
-      voiceSound: "chime",
     },
   ];
 }

@@ -3,60 +3,38 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Payment successful | Paperwing Air</title>
+    <title>Booking confirmed | Paperwing Air</title>
     <meta name="description" content="Fly from Delhi to Bali with Paperwing Air, a fictional airline built for a 404 hackathon.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/site.css">
     <script type="module" src="/js/site.js"></script>
   </head>
-  <body>
+  <body class="fit">
     <header class="top">
       <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b57d0"/><path d="M5 17 27 7l-8 19-4-7z" fill="#fff"/></svg><span>Paperwing Air</span></a>
       <nav aria-label="Main"><a href="/">Flights</a><a href="/trips/" data-carry="/trips/">My Trips</a><a href="/help/">Help</a></nav>
     </header>
-    <ol class="steps" aria-label="Booking progress"><li class="done">Flight</li><li class="done">Seat</li><li class="done">Pay</li><li aria-current="step">Ticket</li></ol>
+    <ol class="steps" aria-label="Booking progress"><li class="done">Flight</li><li class="done">Seat</li><li class="done">Extras</li><li class="done">Pay</li><li aria-current="step">Ticket</li></ol>
     <main>
-      <section class="hero short">
-        <img src="/img/rice.jpg" width="960" height="640" alt="">
-        <div class="hero-text">
-          <p class="tick" aria-hidden="true">✓</p>
-          <h1>Payment successful. Bali, here you come!</h1>
-        </div>
-      </section>
-      <div class="wrap narrow">
-        <div class="card overlap">
+      <div class="stage party">
+        <img class="backdrop" src="/img/beach.jpg" data-view alt="">
+        <div id="confetti" aria-hidden="true"></div>
+        <span class="flyer" aria-hidden="true">✈</span>
+        <p class="confirmed">CONFIRMED!</p>
+        <h1>Wow. You're going to Bali! 🌴</h1>
+        <div class="card summary">
           <dl>
             <div><dt>Booking</dt><dd>BALI-7Q4</dd></div>
             <div><dt>Flight</dt><dd data-fill="flight">Morning, 07:10</dd></div>
             <div><dt>Seat</dt><dd data-fill="seat">12A</dd></div>
-            <div><dt>Paid</dt><dd>₹<span data-fill="price">16,499</span></dd></div>
+            <div><dt>Meal</dt><dd data-fill="meal">Nasi goreng (veg)</dd></div>
+            <div><dt>First view</dt><dd data-fill="view">Ocean cliffs</dd></div>
+            <div><dt>Paid</dt><dd data-fill="total">₹17,398</dd></div>
           </dl>
-          <p>Your ticket is ready. You'll need it at the airport.</p>
           <!-- There is deliberately no file here, so the server answers 404. -->
-          <a class="button wide" href="/tickets/download/BALI-7Q4" data-carry="/tickets/download/BALI-7Q4">Download ticket</a>
+          <a class="button wide big" href="/tickets/download/BALI-7Q4" data-carry="/tickets/download/BALI-7Q4">Download your ticket</a>
         </div>
       </div>
-      <section class="wrap plan" aria-labelledby="plan-title">
-        <h2 id="plan-title">Your weekend, sorted</h2>
-        <ul class="gallery">
-            <li>
-              <img src="/img/beach.jpg" width="960" height="720" alt="Cliff and turquoise beach" loading="lazy">
-              <div><h3>Day 1: Nusa Penida</h3></div>
-            </li>
-            <li>
-              <img src="/img/dance.jpg" width="960" height="638" alt="Kecak dancers before a crowd" loading="lazy">
-              <div><h3>Day 2: Uluwatu</h3></div>
-            </li>
-            <li>
-              <img src="/img/lake.jpg" width="960" height="640" alt="Temple beside a mountain lake" loading="lazy">
-              <div><h3>Day 3: Bratan</h3></div>
-            </li>
-        </ul>
-      </section>
     </main>
-    <footer>
-      <p>Paperwing Air is a fictional airline, made for the haX.baby 404 Hackathon.</p>
-      <p><a href="/credits/">Photo credits</a></p>
-    </footer>
   </body>
 </html>

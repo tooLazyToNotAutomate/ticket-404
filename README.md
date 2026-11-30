@@ -4,7 +4,7 @@
 **A broken link to try:** https://ticket-404.vercel.app/this-does-not-exist
 **Made for:** the haX.baby 404 Hackathon · World: **Old computer, "Insert Disk 404"**
 
-You find a flight to Bali. You pick a window seat. You pay. A green tick says *"Bali, here you come!"*
+You find a flight to Bali. You pick your seat, your meal and your first view. You pay. A green tick says *"Bali, here you come!"*
 Then you press **Download ticket**.
 
 **404.**
@@ -33,14 +33,18 @@ era's habits with it: wild download estimates, someone picking up the phone and 
 connection, "Keyboard not found. Press F1", a frozen window that leaves copies of itself, and a
 printer that will not print in black because it is out of blue.
 
-Meanwhile your friend is calling, the airport is announcing your flight, and your heartbeat gets
-faster.
+Meanwhile your friend is calling, gate warnings jump onto the screen, error boxes pile up, a red
+**Pay again** button dodges your mouse, and the whole nightmare loops until you stop.
 
 **The twist:** every panicky click pulls you closer to the screen, so you see less. Press
 **Step back** and the desk slowly appears. The first line on the screen already told you:
 `PRINTER: 1 PAGE PRINTED.` Your ticket was there all along.
 
-You finish with a boarding pass and an **Overthinking Report** of what you actually did.
+## What is behind the 404
+
+Something you actually need. The printer holds your real boarding pass: flight, boarding time, gate,
+seat, meal and price. You can save or print it, open a short get-ready-to-fly checklist, and read an
+**Overthinking Report** of what you did.
 
 ## Never stranded
 
@@ -52,6 +56,8 @@ You finish with a boarding pass and an **Overthinking Report** of what you actua
 ## Kind by design
 
 - Sound is **off** until you turn it on, and every spoken line is also written on screen.
+- The dodging button only dodges a mouse, a few times. Keyboard and touch users can always press it,
+  and **Step back** never moves.
 - Everything works with a keyboard or by tapping. Nothing has to be dragged, and no timer can make
   you lose.
 - Reduced-motion settings are respected, and the layout is made for phones and laptops.
@@ -61,7 +67,7 @@ You finish with a boarding pass and an **Overthinking Report** of what you actua
 ## How we built it
 
 Plain HTML, CSS and JavaScript. No framework and no libraries. The sound effects are generated in the
-browser, and the voices come from your own device, so they sound a little different everywhere.
+browser.
 
 We compared several rough ideas first, chose this one, wrote it screen by screen, then built it and
 reworked it after trying it: a more realistic airline site, a real seat map, photos of Bali and more

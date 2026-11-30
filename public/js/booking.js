@@ -3,9 +3,9 @@
 export const BOOKING_CODE = "BALI-7Q4";
 
 export const FLIGHTS = {
-  morning: { name: "Morning", time: "07:10", number: "PW 204", price: "16,499" },
-  afternoon: { name: "Afternoon", time: "13:45", number: "PW 318", price: "18,999" },
-  night: { name: "Night", time: "22:30", number: "PW 404", price: "14,999" },
+  morning: { name: "Morning", time: "07:10", boards: "06:25", number: "PW 204", price: 16499 },
+  afternoon: { name: "Afternoon", time: "13:45", boards: "13:00", number: "PW 318", price: 18999 },
+  night: { name: "Night", time: "22:30", boards: "21:45", number: "PW 404", price: 14999 },
 };
 
 // The seats that are still free on the seat map.
@@ -15,20 +15,63 @@ export const SEATS = [
   "15A", "15B", "15F", "16C", "16D", "16E", "16F",
 ];
 
+// Rows with extra space, and what they add to the fare.
+const SEAT_EXTRAS = {
+  8: { label: "Front row", price: 599 },
+  12: { label: "Extra legroom", price: 899 },
+};
+
+export const MEALS = {
+  veg: { name: "Nasi goreng (veg)", price: 0 },
+  paneer: { name: "Paneer tikka bowl", price: 299 },
+  satay: { name: "Chicken satay and rice", price: 349 },
+  fruit: { name: "Tropical fruit box", price: 199 },
+};
+
+export const VIEWS = {
+  ocean: { name: "Ocean cliffs", image: "/img/beach.jpg" },
+  rice: { name: "Rice terraces", image: "/img/rice.jpg" },
+  temple: { name: "Temple at sunset", image: "/img/temple.jpg" },
+};
+
+const DEFAULTS = { flight: "morning", seat: "12A", meal: "veg", view: "ocean" };
+
+const ALLOWED = {
+  flight: (value) => Object.hasOwn(FLIGHTS, value),
+  seat: (value) => SEATS.includes(value),
+  meal: (value) => Object.hasOwn(MEALS, value),
+  view: (value) => Object.hasOwn(VIEWS, value),
+};
+
 /** Reads the choices from a query string. Anything not on our own lists is replaced. */
 export function readBooking(search) {
   const params = new URLSearchParams(search);
-  const flight = params.get("flight");
-  const seat = params.get("seat");
-  return {
-    flight: Object.hasOwn(FLIGHTS, flight) ? flight : "morning",
-    seat: SEATS.includes(seat) ? seat : "12A",
-  };
+  return Object.fromEntries(
+    Object.entries(DEFAULTS).map(([key, fallback]) => {
+      const value = params.get(key);
+      return [key, ALLOWED[key](value) ? value : fallback];
+    }),
+  );
 }
 
-export function bookingQuery({ flight, seat }) {
-  return `?${new URLSearchParams({ flight, seat })}`;
+export function bookingQuery(booking) {
+  return `?${new URLSearchParams(booking)}`;
 }
+
+/** What the seat's row offers: its view side, any extra space and what that costs. */
+export function seatInfo(seat) {
+  const letter = seat.at(-1);
+  const place = { A: "Window", F: "Window", C: "Aisle", D: "Aisle" }[letter] ?? "Middle";
+  const side = "ABC".includes(letter) ? "left side" : "right side";
+  const extra = SEAT_EXTRAS[parseInt(seat, 10)] ?? { label: "Standard", price: 0 };
+  return { ...extra, description: `${place}, ${side}` };
+}
+
+export function totalPrice({ flight, seat, meal }) {
+  return FLIGHTS[flight].price + seatInfo(seat).price + MEALS[meal].price;
+}
+
+export const rupees = (amount) => `₹${amount.toLocaleString("en-IN")}`;
 
 /** True only for the "Download ticket" address, which has no file behind it. */
 export function isTicketDownload(pathname) {

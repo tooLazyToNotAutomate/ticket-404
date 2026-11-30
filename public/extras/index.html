@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meal and view | Paperwing Air</title>
+    <meta name="description" content="Fly from Delhi to Bali with Paperwing Air, a fictional airline built for a 404 hackathon.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/site.css">
+    <script type="module" src="/js/site.js"></script>
+  </head>
+  <body class="fit">
+    <header class="top">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b57d0"/><path d="M5 17 27 7l-8 19-4-7z" fill="#fff"/></svg><span>Paperwing Air</span></a>
+      <nav aria-label="Main"><a href="/">Flights</a><a href="/trips/" data-carry="/trips/">My Trips</a><a href="/help/">Help</a></nav>
+    </header>
+    <ol class="steps" aria-label="Booking progress"><li class="done">Flight</li><li class="done">Seat</li><li aria-current="step">Extras</li><li>Pay</li><li>Ticket</li></ol>
+    <main>
+      <form class="stage" action="/pay/" method="get">
+        <input type="hidden" name="flight" value="morning">
+        <input type="hidden" name="seat" value="12A">
+        <div class="headline"><h1>Now the fun part.</h1><p>Seat <b data-fill="seat">12A</b> is yours.</p></div>
+        <fieldset class="picks meals"><legend>Your meal above the clouds</legend>
+            <label class="pick meal"><input type="radio" name="meal" value="veg" checked>
+              <span class="emoji" aria-hidden="true">🍛</span><b>Nasi goreng (veg)</b><small>Included</small></label>
+            <label class="pick meal"><input type="radio" name="meal" value="paneer">
+              <span class="emoji" aria-hidden="true">🥘</span><b>Paneer tikka bowl</b><small>+₹299</small></label>
+            <label class="pick meal"><input type="radio" name="meal" value="satay">
+              <span class="emoji" aria-hidden="true">🍢</span><b>Chicken satay and rice</b><small>+₹349</small></label>
+            <label class="pick meal"><input type="radio" name="meal" value="fruit">
+              <span class="emoji" aria-hidden="true">🥭</span><b>Tropical fruit box</b><small>+₹199</small></label>
+        </fieldset>
+        <fieldset class="picks views"><legend>Your first view in Bali</legend>
+            <label class="pick view"><input type="radio" name="view" value="ocean" checked>
+              <img src="/img/beach.jpg" alt=""><b>Ocean cliffs</b></label>
+            <label class="pick view"><input type="radio" name="view" value="rice">
+              <img src="/img/rice.jpg" alt=""><b>Rice terraces</b></label>
+            <label class="pick view"><input type="radio" name="view" value="temple">
+              <img src="/img/temple.jpg" alt=""><b>Temple at sunset</b></label>
+        </fieldset>
+        <div class="dock">
+          <p><strong data-fill="total">₹17,398</strong><span>Total so far</span></p>
+          <button class="button" type="submit">Continue to payment</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

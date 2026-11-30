@@ -18,14 +18,26 @@
       <div class="wrap narrow">
         <h1>My Trips</h1>
         <article class="card trip">
-          <img src="/img/lake.jpg" width="960" height="640" alt="Temple beside a mountain lake in Bali">
-          <p><span class="status">Paid. Ticket waiting at printer.</span></p>
+          <img src="/img/lake.jpg" data-view alt="Your first view in Bali">
+          <p data-state="pending"><span class="status">Paid. Ticket waiting at printer.</span></p>
+          <p data-state="found" hidden><span class="status good">Ticket recovered. You're ready to fly.</span></p>
           <dl>
             <div><dt>Booking</dt><dd>BALI-7Q4</dd></div>
-            <div><dt>Route</dt><dd>Delhi to Bali</dd></div>
             <div><dt>Flight</dt><dd data-fill="flight">Morning, 07:10</dd></div>
             <div><dt>Seat</dt><dd data-fill="seat">12A</dd></div>
+            <div><dt>Meal</dt><dd data-fill="meal">Nasi goreng (veg)</dd></div>
+            <div><dt>First view</dt><dd data-fill="view">Ocean cliffs</dd></div>
+            <div><dt>Paid</dt><dd data-fill="total">₹17,398</dd></div>
           </dl>
+          <div data-state="found" hidden>
+            <h2>Before you fly</h2>
+            <ul class="checklist">
+              <li>Save or print your boarding pass.</li>
+              <li>Carry your passport and check entry rules for Indonesia.</li>
+              <li>Reach the airport three hours early.</li>
+              <li>Keep chargers and medicines in your cabin bag.</li>
+            </ul>
+          </div>
         </article>
         <p><a class="button" href="/">Back to flights</a></p>
       </div>

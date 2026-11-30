@@ -9,39 +9,30 @@
     <link rel="stylesheet" href="/css/site.css">
     <script type="module" src="/js/site.js"></script>
   </head>
-  <body>
+  <body class="fit">
     <header class="top">
       <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b57d0"/><path d="M5 17 27 7l-8 19-4-7z" fill="#fff"/></svg><span>Paperwing Air</span></a>
       <nav aria-label="Main"><a href="/">Flights</a><a href="/trips/" data-carry="/trips/">My Trips</a><a href="/help/">Help</a></nav>
     </header>
-    <ol class="steps" aria-label="Booking progress"><li class="done">Flight</li><li class="done">Seat</li><li aria-current="step">Pay</li><li>Ticket</li></ol>
+    <ol class="steps" aria-label="Booking progress"><li class="done">Flight</li><li class="done">Seat</li><li class="done">Extras</li><li aria-current="step">Pay</li><li>Ticket</li></ol>
     <main>
-      <div class="wrap split">
-        <section>
-          <h1>Almost in Bali.</h1>
-          <div class="card">
-            <h2>Your trip</h2>
-            <dl>
-              <div><dt>Route</dt><dd>Delhi to Bali</dd></div>
-              <div><dt>Flight</dt><dd data-fill="flight">Morning, 07:10</dd></div>
-              <div><dt>Seat</dt><dd data-fill="seat">12A</dd></div>
-              <div><dt>Traveller</dt><dd>1 adult</dd></div>
-            </dl>
-          </div>
-          <img class="banner" src="/img/temple.jpg" width="960" height="640" alt="Tanah Lot temple at sunset">
+      <div class="stage checkout-stage">
+        <section class="preview">
+          <img src="/img/beach.jpg" data-view alt="Your first view in Bali">
+          <div><p>Friday, you'll be looking at this.</p><h1 data-fill="view">Ocean cliffs</h1></div>
         </section>
         <section class="card checkout" aria-labelledby="pay-title">
-          <h2 id="pay-title">Payment</h2>
+          <h2 id="pay-title">Your trip to Bali</h2>
+          <dl class="bill">
+            <div><dt>Flight · <span data-fill="flight">Morning, 07:10</span></dt><dd data-fill="fare">₹16,499</dd></div>
+            <div><dt>Seat <span data-fill="seat">12A</span></dt><dd data-fill="seatPrice">₹899</dd></div>
+            <div><dt data-fill="meal">Nasi goreng (veg)</dt><dd data-fill="mealPrice">₹0</dd></div>
+          </dl>
+          <p class="total"><span>Total</span><strong data-fill="total">₹17,398</strong></p>
           <p class="wallet"><span><b>Paperwing Wallet</b><small>Ready to use</small></span><span aria-hidden="true">✓</span></p>
-          <p class="total"><span>Total</span><strong>₹<span data-fill="price">16,499</span></strong></p>
-          <a class="button wide" id="pay" href="/booked/" data-carry="/booked/">Pay ₹<span data-fill="price">16,499</span></a>
-          <p class="note">Seat included. No card details needed.</p>
+          <a class="button wide big" id="pay" href="/booked/" data-carry="/booked/">Pay <span data-fill="total">₹17,398</span></a>
         </section>
       </div>
     </main>
-    <footer>
-      <p>Paperwing Air is a fictional airline, made for the haX.baby 404 Hackathon.</p>
-      <p><a href="/credits/">Photo credits</a></p>
-    </footer>
   </body>
 </html>
