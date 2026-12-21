@@ -1,0 +1,357 @@
+@media (max-width: 59.99rem) {
+  .hud {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .thought {
+    font-size: 1rem;
+  }
+
+  .clock.urgent {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .bar nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 0.5rem;
+  }
+
+  .bar nav a,
+  .bar .skip {
+    font-size: 0.9375rem;
+  }
+
+  .bar nav button {
+    min-width: 0;
+    padding: 0 0.5rem;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  /* On phones the messages sit low, so they never cover the clue or the heading. */
+  /* Phones: the dialog sits on the rendered monitor, and a small printer stands beside it. */
+  .scene,
+  .scene[data-zoom] {
+    padding: 0.35rem 0.35rem 0;
+  }
+
+  .photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--printer);
+    min-height: 0;
+    transition: grid-template-columns 0.9s ease-out;
+  }
+
+  /* The bezel is cut from the desk picture and stretched around the live screen. */
+  .scene[data-zoom] .photo .monitor {
+    min-width: 0;
+    padding: 0;
+    background: none;
+    border: solid transparent;
+    border-width: 14px 14px 18px;
+    border-image: url("/img/monitor.jpg") 40 44 54 44 stretch;
+    border-radius: 10px;
+  }
+
+  .scene .photo .screen {
+    padding: 0.35rem 0.3rem 2rem;
+    background: radial-gradient(circle at 50% 40%, #12807f, #064a4c);
+    border: 0;
+  }
+
+  .scene .photo .brand {
+    display: none;
+  }
+
+  .scene .photo .clue {
+    top: auto;
+    bottom: 0.35rem;
+    font-size: 0.75rem;
+  }
+
+  .scene .photo .window-body {
+    padding: 0 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .scene .photo .window-body p {
+    margin: 0.4rem 0;
+  }
+
+  .scene .photo .titlebar h2 {
+    font-size: 0.875rem;
+  }
+
+  .scene .photo .choices {
+    padding: 0.25rem 0.25rem 0.5rem;
+  }
+
+  .scene .photo .choices .key {
+    padding-inline: 0.4rem;
+    font-size: 0.875rem;
+  }
+
+  .scene .photo .choices .pay {
+    min-height: 3.25rem;
+    font-size: 1.15rem;
+  }
+
+  .scene .photo .front {
+    display: block;
+    height: auto;
+    border: 0;
+  }
+
+  .scene .photo .front > * {
+    display: none;
+  }
+
+  .scene[data-zoom] .photo .side {
+    position: relative;
+    align-self: end;
+    height: auto;
+    margin-bottom: 1.75rem;
+    overflow: visible;
+  }
+
+  .scene[data-zoom] .photo :is(.printer, .note, .poster) {
+    display: none;
+  }
+
+  /* The sheet in the printer's front tray. */
+  .scene[data-zoom] .photo .pickup {
+    right: auto;
+    bottom: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 2px;
+    background:
+      repeating-linear-gradient(90deg, #4a4440 0 2px, transparent 2px 4px, #4a4440 4px 7px,
+          transparent 7px 9px) bottom 4px center / 70% 9px no-repeat,
+      linear-gradient(#6f6762 0, #bdb4ae 18%, #d6cec8 60%, #cbc2bc 100%);
+    border: 0;
+    transform: none;
+    font-size: 0.75rem;
+    transition: height 0.9s ease-out;
+  }
+
+  .scene[data-zoom="1"] .photo .pickup {
+    height: 58px;
+  }
+
+  .scene[data-zoom="0"] .photo .pickup {
+    height: 82px;
+  }
+
+  .scene[data-zoom] .photo .pickup span {
+    background: transparent;
+  }
+
+  .scene.ejecting .photo .pickup {
+    animation: eject 900ms ease-in forwards;
+  }
+
+  .scene .photo .buzz {
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 0.25rem);
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  /* Phones: messages drop over the picture, clear of the screen's buttons. */
+  .toasts {
+    top: 0.5rem;
+    bottom: auto;
+  }
+
+  .toasts .alert {
+    font-size: 1.05rem;
+  }
+
+  .toasts .message {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  /* The clue's space is given back once the clue has gone. */
+  .scene .photo .screen:has(.clue[hidden]) {
+    padding-bottom: 0.35rem;
+  }
+}
+
+@media (max-width: 59.99rem) and (max-height: 43rem) {
+  /* Short phones: tighter text on the screen, and one small message at a time. */
+  .scene .photo .window .window-body {
+    font-size: 0.8125rem;
+  }
+
+  .scene .photo .window-body p {
+    margin: 0.2rem 0;
+  }
+
+  .scene .photo .estimate {
+    font-size: 0.95rem;
+  }
+
+  .scene .photo .choices {
+    gap: 0.3rem;
+    padding-block: 0.15rem 0.3rem;
+  }
+
+  .scene .photo .choices .pay {
+    min-height: 2.9rem;
+    font-size: 1rem;
+  }
+
+  .scene .photo .front {
+    max-height: 2.75rem;
+  }
+
+  .toasts .alert {
+    display: none;
+  }
+
+  .toasts .message {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .toasts {
+    top: 0.2rem;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  /* Phones: a monitor with normal proportions on top; keyboard and small printer side by
+     side on the table below it. */
+  .scene,
+  .scene[data-zoom] {
+    justify-content: center;
+    --printer: 30%;
+  }
+
+  .scene[data-zoom="3"] {
+    --printer: 28%;
+  }
+
+  .scene[data-zoom="1"] {
+    --printer: 38%;
+  }
+
+  .scene[data-zoom="0"] {
+    --printer: 48%;
+  }
+
+  .photo {
+    flex: none;
+    grid-template-rows: auto auto;
+    align-content: center;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+
+  .scene[data-zoom] .photo .monitor {
+    grid-area: 1 / 1 / auto / -1;
+    margin-bottom: 0.35rem;
+  }
+
+  .scene .photo .screen {
+    height: auto;
+    min-height: min(68vw, 19rem, 42vh);
+    max-height: 52vh;
+  }
+
+  .scene .photo .choices .key {
+    flex: 1 1 7rem;
+  }
+
+  .scene .photo .choices .pay,
+  .scene .photo .choices .key.main {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  /* Phones: cut-out objects standing on one table, with the monitor on its stand. */
+  .scene,
+  .scene[data-zoom] {
+    background: linear-gradient(#3a3027, #2a211a);
+  }
+
+  .photo {
+    row-gap: 0;
+  }
+
+  .scene[data-zoom] .photo .monitor {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+  }
+
+  .scene[data-zoom] .photo .monitor::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 17px);
+    left: 50%;
+    width: 46%;
+    aspect-ratio: 298 / 52;
+    translate: -50% 0;
+    background: url("/img/stand.webp") center / 100% 100% no-repeat;
+  }
+
+  /* The table top runs under the stand, keyboard and printer. */
+  .photo::after {
+    content: "";
+    grid-area: 2 / 1 / auto / -1;
+    z-index: 0;
+    margin: 1.2rem -0.35rem 0;
+    background: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 35%)), url("/img/wood.jpg") center / cover;
+    border-top: 4px solid #8a5a34;
+    box-shadow: 0 10px 18px rgb(0 0 0 / 45%);
+  }
+
+  .scene .photo .front {
+    position: relative;
+    z-index: 1;
+    grid-area: 2 / 1;
+    align-self: end;
+    max-height: none;
+    aspect-ratio: 786 / 101;
+    margin: 0 0 0.9rem;
+    background: url("/img/keys.webp") center / contain no-repeat;
+    border-radius: 0;
+    filter: drop-shadow(0 5px 4px rgb(0 0 0 / 55%));
+  }
+
+  .scene[data-zoom] .photo .side {
+    z-index: 1;
+    grid-area: 2 / 2;
+    aspect-ratio: 419 / 308;
+    margin: 2.25rem 0 0.75rem 0.35rem;
+    background: url("/img/printer-cut.webp") center bottom / contain no-repeat;
+    border-radius: 0;
+  }
+
+  .scene[data-zoom="0"] .photo .side {
+    margin-bottom: 2.5rem;
+  }
+
+  .scene[data-zoom] .photo .pickup {
+    top: 76%;
+    left: 21%;
+    width: 60%;
+  }
+}

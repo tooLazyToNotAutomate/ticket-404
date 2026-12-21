@@ -1,0 +1,167 @@
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.steps .done {
+  border-color: var(--blue);
+}
+
+.wrap {
+  width: min(100% - 1.5rem, 72rem);
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+.narrow {
+  max-width: 42rem;
+  padding-top: 1.5rem;
+}
+
+.button.wide {
+  width: 100%;
+}
+
+#flights {
+  scroll-margin-top: 1rem;
+}
+
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.headline h1,
+.headline p {
+  margin: 0;
+}
+
+.headline h1 {
+  font-size: clamp(1.35rem, 4vw, 2.25rem);
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dock p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.dock strong {
+  font-size: 1.5rem;
+}
+
+.dock span {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+/* The plane: nose at the top on phones, nose to the left on wide screens. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend i {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--blue);
+  border-radius: 6px 6px 3px 3px;
+  font-style: normal;
+}
+
+.legend .on {
+  background: var(--sun);
+  border-color: var(--sun);
+}
+
+.button.big {
+  min-height: 56px;
+  font-size: 1.25rem;
+}
+
+.credits li {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 59.99rem) {
+  .fit .legend {
+    gap: 0.1rem 0.75rem;
+  }
+}
+
+.button.big {
+  gap: 0.35em;
+}
+
+/* Details form */
+.details .card {
+  width: min(100%, 44rem);
+  margin: auto;
+}
+
+.button.ghost {
+  background: #e8f0fe;
+  color: var(--blue-dark);
+}
+
+.button.ghost:hover {
+  background: #d4e3fc;
+}
+
+.boarding {
+  width: min(100%, 44rem);
+  margin: auto;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.boarding p {
+  margin: 0;
+}
+
+.boarding dl {
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .boarding {
+    border: 2px solid #111;
+    print-color-adjust: exact;
+  }
+}

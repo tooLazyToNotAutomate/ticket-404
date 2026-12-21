@@ -1,0 +1,18 @@
+.checklist {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff0e2;
+  color: #8f3f00;
+  font-weight: 700;
+}
+
+.status.good {
+  background: #d3f5e4;
+  color: #0a5c3b;
+}

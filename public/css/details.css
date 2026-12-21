@@ -1,0 +1,67 @@
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.6rem 1rem;
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-weight: 600;
+}
+
+.fields input {
+  min-height: 46px;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+}
+
+.private {
+  margin: 0.75rem 0 0;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 30rem) {
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fields label:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .fields input {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .details .actions .button {
+    padding-inline: 0.9rem;
+  }
+}
+
+/* The details buttons sit at the foot of the card. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.actions .button {
+  flex: 1 1 12rem;
+  max-width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .actions .button {
+    flex: 0 0 auto;
+  }
+}

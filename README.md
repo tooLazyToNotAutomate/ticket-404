@@ -119,11 +119,20 @@ curl -I https://ticket-404.vercel.app/a/b/c
 
 The first line of each response should report `404`.
 
+## How the styling is organised
+
+Each booking page loads `base.css`, then `flow.css` if it is a booking step, then its own file. Rules
+come in the order they must win, so later files override earlier ones. The 404 desk is separate:
+`desk.css` for every screen and `phone.css` on top for narrow ones. `npm test` checks that every file a
+page or stylesheet points to exists, and that no stylesheet is left unused.
+
 ## Where to make changes
 
 | To change | Open |
 |---|---|
 | Booking pages | `public/` and `public/js/site.js` |
+| Booking page styling | `public/css/base.css` (shared), `flow.css` (booking steps) and one small file per page, such as `seat.css` |
+| The desk and its phone layout | `public/css/desk.css` and `phone.css` (phones only), built in `public/js/pc/scene.js` |
 | Flights, seats, meals and views | `public/js/booking.js` (the HTML pages list them too) |
 | The story and spoken words | `public/js/pc/story.js` |
 | How the old computer behaves | `public/js/pc/main.js` |

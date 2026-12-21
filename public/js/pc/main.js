@@ -4,11 +4,12 @@
 import { findGuess, showAddress } from "../address.js";
 import { bookingQuery, isTicketDownload, readBooking, saveTrip } from "../booking.js";
 import { button, el } from "./dom.js";
+import { buildScene } from "./scene.js";
 import {
   isBlocked, play, setHeartbeat, setMusic, setSound, preload, startComputer, startHum, stopBackground,
   stopEffect, stopHum,
 } from "./sound.js";
-import { ESTIMATES, GATE_ALERTS, LINES, PRINTER_CLUE, SPAM, THOUGHTS, buildSteps } from "./story.js";
+import { ESTIMATES, GATE_ALERTS, LINES, SPAM, THOUGHTS, buildSteps } from "./story.js";
 import { buildEnding } from "./ticket.js";
 import { speak, stopVoice } from "./voice.js";
 
@@ -60,65 +61,6 @@ function freshState() {
 
 function say(text) {
   announce.textContent = text;
-}
-
-// Scales the 1600 x 900 desk picture to the space available.
-const fitDesk = new ResizeObserver(([entry]) => {
-  const { width, height } = entry.contentRect;
-  entry.target.style.setProperty("--fit", Math.min(width / 1600, height / 900));
-});
-
-/** Builds the desk once. Later changes only update the parts inside it. */
-function buildScene() {
-  const clue = el("p", { className: "clue", text: PRINTER_CLUE });
-  const dialog = el("section", { className: "window" });
-  const popups = el("div", { className: "popups", "aria-hidden": "true" });
-  const screen = el("div", { className: "screen" }, clue, popups, dialog);
-  const monitor = el("div", { className: "monitor" }, screen, el("p", { className: "brand", text: "PaneOS 99" }));
-
-  const front = el(
-    "div",
-    { className: "front", "aria-hidden": "true" },
-    el("div", { className: "tea" }),
-    el("div", { className: "keyboard" }),
-    el("div", { className: "mouse" }),
-  );
-
-  const paper = button("", pickUp, "pickup");
-  const paperLabel = el("span", { text: "Something in the printer tray" });
-  paper.append(paperLabel);
-  const side = el(
-    "div",
-    { className: "side" },
-    el(
-      "figure",
-      { className: "poster", "aria-hidden": "true" },
-      el("img", { src: "/img/poster.jpg", alt: "", loading: "lazy" }),
-      el("figcaption", { text: "BALI. FRIDAY!!" }),
-    ),
-    el("p", { className: "note", text: "Note to self: CHECK PRINTER" }),
-    el("div", { className: "printer", "aria-hidden": "true" }, el("i", { className: "light" })),
-    paper,
-  );
-
-  const alert = el("p", { className: "alert", hidden: "" });
-  const message = el("p", { className: "message", hidden: "" });
-  const toasts = el("div", { className: "toasts" }, alert, message);
-
-  const thought = el("p", { className: "thought" });
-  const clock = el("p", { className: "clock" });
-  const stepBack = button("⟵ Step back", zoomOut, "key calm");
-  const hud = el("div", { className: "hud" }, thought, clock, stepBack);
-
-  const buzz = el("p", { className: "buzz", "aria-hidden": "true", text: "BZZZT! BZZZT!" });
-  side.append(buzz);
-  // On wide screens everything sits inside one picture of the desk, which zooms as a whole.
-  const photo = el("div", { className: "photo" }, monitor, front, side);
-  const scene = el("div", { className: "scene" }, el("div", { className: "world" }, photo));
-  stage.replaceChildren(el("h1", { className: "sr", text: "The ticket computer" }), toasts, scene, hud);
-  fitDesk.disconnect();
-  fitDesk.observe(scene);
-  view = { scene, buzz, clue, dialog, popups, paper, paperLabel, alert, message, thought, clock, stepBack };
 }
 
 /** Draws the current problem inside the window. */
@@ -412,7 +354,7 @@ function showEnding() {
 function begin() {
   state = freshState();
   skipButton.hidden = !booked;
-  buildScene();
+  view = buildScene(stage, { onPickUp: pickUp, onZoomOut: zoomOut });
   drawWindow();
   drawSurroundings();
   playStep();

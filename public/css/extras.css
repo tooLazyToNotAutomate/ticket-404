@@ -1,0 +1,28 @@
+/* Meal and view */
+.picks {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picks legend {
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.meals {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.views {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (min-width: 60rem) {
+  .meals {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

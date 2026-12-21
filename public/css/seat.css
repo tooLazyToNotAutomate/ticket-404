@@ -1,0 +1,147 @@
+.legend .off {
+  background: #d5dce7;
+  border-color: #d5dce7;
+}
+
+.legend .more {
+  background: #d3f5e4;
+  border-color: #0d7a4f;
+}
+
+#seat-form {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}
+
+.plane {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: min(100%, 25rem);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wing,
+.tail {
+  position: absolute;
+  background: linear-gradient(135deg, #dfe6f1, #aab8cd);
+}
+
+.wing,
+.tail {
+  display: none;
+}
+
+.cockpit {
+  position: absolute;
+  top: 0.75rem;
+  left: 38%;
+  width: 24%;
+  height: 1rem;
+  background: #27405f;
+  border-radius: 50% 50% 30% 30% / 100% 100% 30% 30%;
+}
+
+.seat.taken,
+.space .seat.taken {
+  background: #d5dce7;
+  border-color: #d5dce7;
+  color: #536278;
+  cursor: default;
+  transform: none;
+}
+
+@media (min-width: 60rem) {
+  .plane {
+    --seat: clamp(2.75rem, calc((100dvh - 22rem) / 7.5), 3.5rem);
+    align-items: center;
+    width: min(100%, 60rem);
+  }
+
+  .wing,
+  .tail {
+    display: block;
+  }
+
+  .wing {
+    left: 36%;
+    width: 34%;
+    height: calc(50% - var(--seat) * 3.4);
+  }
+
+  .top-wing {
+    top: 0;
+    clip-path: polygon(62% 0, 82% 0, 72% 100%, 0 100%);
+  }
+
+  .bottom-wing {
+    bottom: 0;
+    clip-path: polygon(0 0, 72% 0, 82% 100%, 62% 100%);
+  }
+
+  .tail {
+    right: 3%;
+    width: 9rem;
+    height: min(100%, calc(var(--seat) * 11));
+    clip-path: polygon(70% 0, 100% 0, 75% 50%, 100% 100%, 70% 100%, 0 52%, 0 48%);
+  }
+
+  .cockpit {
+    top: 32%;
+    left: 2rem;
+    width: 1.5rem;
+    height: 36%;
+    border-radius: 100% 30% 30% 100% / 50%;
+  }
+
+  .letters {
+    grid-template-columns: 1.25rem;
+  }
+}
+
+.wing,
+.tail {
+  background: linear-gradient(135deg, #c8d4e8, #8398b8);
+}
+
+@media (max-width: 59.99rem) {
+  .fit .cockpit {
+    top: 0.35rem;
+  }
+
+  .fit .letters {
+    margin-bottom: 0;
+  }
+}
+
+/* Crosses on taken seats, centred. */
+.legend .off,
+.seat.taken {
+  position: relative;
+}
+
+.legend .off::before,
+.legend .off::after,
+.seat.taken::before,
+.seat.taken::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 45%;
+  height: 2px;
+  background: #536278;
+  border-radius: 2px;
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.legend .off::after,
+.seat.taken::after {
+  rotate: -45deg;
+}
