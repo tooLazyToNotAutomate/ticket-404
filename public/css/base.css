@@ -293,21 +293,6 @@ small {
   }
 }
 
-.plan .gallery li {
-  grid-column: auto;
-  min-height: 13rem;
-}
-
-@media (min-width: 64rem) {
-  .plan .gallery {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .plan .gallery li:nth-child(n) {
-    grid-column: auto;
-  }
-}
-
 /* Booking steps that fit on one screen. */
 .fit {
   height: 100vh;
@@ -467,39 +452,12 @@ small {
   box-shadow: var(--shadow);
 }
 
-.emoji {
-  font-size: clamp(1.5rem, 6vh, 3.5rem);
-  line-height: 1.2;
-}
-
 .view img {
   width: 100%;
   height: clamp(4.5rem, 22vh, 15rem);
   margin-bottom: 0.35rem;
   object-fit: cover;
   border-radius: 12px;
-}
-
-/* Payment */
-.preview {
-  position: relative;
-  flex: 1;
-  min-height: 6rem;
-  overflow: hidden;
-  border-radius: var(--radius);
-}
-
-.preview div {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 2rem 1rem 0.75rem;
-  background: linear-gradient(transparent, rgb(5 20 40 / 85%));
-  color: #fff;
-}
-
-.preview p,
-.preview h1 {
-  margin: 0;
 }
 
 .wallet,
@@ -652,10 +610,6 @@ footer a {
 
   .fit .view img {
     height: clamp(3.5rem, 12vh, 12rem);
-  }
-
-  .fit .emoji {
-    font-size: 1.5rem;
   }
 
   .fit .pick {

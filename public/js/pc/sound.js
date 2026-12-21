@@ -85,11 +85,6 @@ const SOUNDS = {
     tone({ from: 2350, length: 0.09, type: "triangle", volume: 0.09 });
     tone({ from: 3520, at: 0.015, length: 0.06, type: "sine", volume: 0.04 });
   },
-  click: () => noise({ length: 0.02, frequency: 2800 }),
-  startup: () => [262, 392, 523, 659, 784].forEach((from, i) =>
-    tone({ from, at: i * 0.12, length: 0.8, type: "triangle" })),
-  alarm: () => repeat(3, (i) =>
-    tone({ from: 988, to: 740, at: i * 0.18, length: 0.14, volume: 0.07 })),
   // The two-note chime before an airport announcement.
   chime: () => [659, 523].forEach((from, i) =>
     tone({ from, at: i * 0.1, length: 0.12, type: "sine", volume: 0.1 })),
@@ -115,16 +110,10 @@ const SOUNDS = {
     tone({ from: 1200, to: 2400, at: 1.85, length: 0.45, type: "sawtooth", volume: 0.03 });
     repeat(18, (i) => noise({ at: 2.25 + i * 0.05, frequency: 1500 + Math.random() * 1800 }));
   },
-  clicks: () => repeat(10, (i) => {
-    noise({ at: i * 0.06, length: 0.02, frequency: 2200 });
-    tone({ from: 880, at: i * 0.06, length: 0.04, volume: 0.025 });
-  }),
   printer: () => repeat(12, (i) => {
     tone({ from: i % 2 ? 210 : 160, at: i * 0.11, length: 0.09, type: "sawtooth", volume: 0.045 });
     noise({ at: i * 0.11, length: 0.04, frequency: 3200, volume: 0.08 });
   }),
-  success: () => [523, 659, 784, 1047].forEach((from, i) =>
-    tone({ from, at: 1.2 + i * 0.1, length: 0.5, type: "triangle", volume: 0.1 })),
 };
 
 export function preload(ids) {
